@@ -22,6 +22,10 @@
 | `js/gun-sketch.js` | 槍枝素描：部位多邊形座標（依照片描）、明暗、排線、視差、分離 |
 | `js/page.js` | 閱讀進度、意外點陣、部位說明文字 `INFO` |
 | `js/lib/p5.min.js` | p5.js 1.11.3（LGPL-2.1） |
+| `js/terrain.js` | 3D 地形試作（Three.js）：低多邊形、高度色階、台座；設定在開頭 `CONFIG` |
+| `js/lib/three.module.min.js`、`OrbitControls.js` | Three.js r170（MIT） |
+| `analysis/make_terrain.py` | 把 `data/raw/dtm/` 的內政部 20 m DTM 轉成 `data/terrain/*.bin/.json` |
+| `data/terrain/places.json` | 3D 地形上的標記點（座標待查證） |
 | `assets/` | 兩張實物影像截圖 |
 | `figures/` | 靜態版對照圖 |
 | `notes/sources.md` | 來源、查核與待補 |

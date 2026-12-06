@@ -1,0 +1,7 @@
+{
+  "_說明": "3D 地形試作的標記點。lat/lon 為 WGS84。verified=false 表示座標是試作用的概略值，上線前要查證。",
+  "places": [
+    { "id": "nsl", "name": "那瑪夏 南沙魯里", "role": "起點", "lat": 23.19, "lon": 120.69, "verified": false, "note": "概略位置，待用區公所或實地資料確認" },
+    { "id": "ksst", "name": "高雄車站", "role": "車站", "lat": 22.6394, "lon": 120.3025, "verified": false, "note": "概略位置，待確認" }
+  ]
+}

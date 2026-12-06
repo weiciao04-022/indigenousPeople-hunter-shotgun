@@ -255,3 +255,46 @@ details.rt summary { cursor: pointer; font-size: 14px; color: var(--a-dark); }
 .half { gap: 18px; }
 .half i { width: 88px; height: 88px; }
 .part .figstep { padding: 6svh 16px; }
+
+/* 3D 地形捲動敘事（參考紐時） */
+.t3x { position: relative; margin: 8svh 0 0; }
+.t3x-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #f3f0e8 0%, #e4e0d6 70%); }
+.t3x-stage { position: absolute; inset: 0; }
+.t3x-stage canvas { display: block; width: 100%; height: 100%; }
+.t3-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ink-3); font-size: 15px; }
+.t3x-ann { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.t3x-ann .in { animation: t3fade .5s ease both; }
+@keyframes t3fade { from { opacity: 0; } to { opacity: 1; } }
+.t3x-line { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.t3x-halo { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.t3x-lab { font: 500 14px var(--body); fill: var(--ink); paint-order: stroke; stroke: rgba(255,255,255,.9); stroke-width: 4px; stroke-linejoin: round; }
+.t3x-lab.sub { font-size: 12px; font-weight: 400; fill: var(--ink-2); }
+.t3x-mini { position: absolute; right: 20px; bottom: 20px; width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
+  background: rgba(40,43,48,.78); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.t3x-mini svg { width: 100%; height: 100%; }
+.t3x-mini .mc { fill: #8a8b84; stroke: rgba(40,43,48,.78); stroke-width: 1.5; }
+.t3x-mini .mc.hl { fill: #b9b29f; }
+.t3x-mini .mcone { fill: rgba(255,255,255,.55); }
+.t3x-mini .mplace { fill: none; stroke: none; }
+.t3x-mini .mplace.on { fill: #f3efe6; stroke: #282b30; stroke-width: 3; }
+.t3x-mini .mhere { fill: var(--hl); stroke: #fff; stroke-width: 3; }
+.t3x-motion { position: absolute; left: 16px; bottom: 14px; font-size: 12px; color: var(--ink-2); display: inline-flex; gap: 6px; align-items: center;
+  background: rgba(255,255,255,.6); padding: 3px 8px; border-radius: 4px; }
+.t3x-steps { position: relative; margin-top: -100svh; pointer-events: none; }
+.t3x-step { min-height: 100svh; display: flex; align-items: center; padding: 0 0 0 max(24px, 4vw); }
+.t3x-step:first-child { min-height: 110svh; }
+.t3x-step:last-child { min-height: 120svh; }
+.t3x-card { pointer-events: auto; width: min(380px, 100%); background: rgba(24,26,30,.84); color: #f4f1ea; border-radius: 6px; padding: 20px 22px;
+  font-family: "Noto Serif TC", serif; font-size: 17px; line-height: 1.85; display: grid; gap: 12px;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.t3x-card h2 { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 24px; line-height: 1.45; color: #fff; }
+.t3x-kicker { font: 600 12px var(--mono); letter-spacing: .12em; color: #d8cfbd; }
+.t3x-src { font: 12px/1.7 var(--body); color: #bdb8ad; }
+@media (max-width: 640px) {
+  .t3x-step { align-items: flex-end; padding: 0 12px 26svh; }
+  .t3x-card { width: 100%; font-size: 16px; padding: 16px 18px; }
+  .t3x-mini { width: 88px; height: 88px; right: 12px; top: 12px; bottom: auto; }
+  .t3x-motion { left: 12px; top: 12px; bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .t3x-ann .in { animation: none; } }

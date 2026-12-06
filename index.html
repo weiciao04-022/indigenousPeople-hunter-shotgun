@@ -7,7 +7,7 @@
 <meta name="description" content="2025 年原住民自製獵槍新制上路。國家規定的甲式、乙式獵槍，和山裡獵人實際用槍之間的落差。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261112-2205b">
 </head>
 <body>
@@ -113,6 +113,46 @@
           <p><b>槍械、狩獵實踐、地方治理分工</b>王勇傑 Ibi Takitudun 主張把地方自主管理經驗納入全國體系。<small>關鍵評論網</small></p></div>
       </div>
     </figure></section></div>
+    <section class="t3x" id="terrain3d" aria-labelledby="t3-title">
+      <div class="t3x-sticky">
+        <div class="t3x-stage"><p class="t3-status">地形載入中…</p></div>
+        <svg class="t3x-ann" aria-hidden="true"></svg>
+        <div class="t3x-mini" aria-hidden="true"><svg></svg></div>
+        <label class="t3x-motion"><input type="checkbox" id="t3-reduce"> 減少動態</label>
+      </div>
+      <div class="t3x-steps">
+        <div class="t3x-step" data-step="0"><div class="t3x-card">
+          <p class="t3x-kicker">屏東縣獅子鄉</p>
+          <h2 id="t3-title">在山裡申請一把甲式獵槍，要先走完多少程序</h2>
+          <p>這是屏東縣獅子鄉一帶的地形，模型範圍內最高約 1,560 公尺。2025 年 3 月新制上路後，獵人可以用內政部許可進口的零件組裝「甲式」獵槍。但拿到執照之前，有一串程序要走。</p>
+        </div></div>
+        <div class="t3x-step" data-step="1"><div class="t3x-card">
+          <p class="t3x-kicker">第一關：受訓</p>
+          <p>申請之前，必須先拿到原民會的「自製獵槍安全使用訓練合格證書」。2025 年只開了兩梯次：第一梯次在桃園和新北，第二梯次在嘉義市。</p>
+          <p>原民會規劃 2026 年下半年開 40 場。屏東有沒有開班，本報仍在查證。</p>
+        </div></div>
+        <div class="t3x-step" data-step="2"><div class="t3x-card">
+          <p class="t3x-kicker">第二關：保管</p>
+          <p>槍和彈藥要放在經警察局或警察分局勘查通過的地方。個人保管要有鐵櫃、警鈴和監視器；也可以選擇部落或團體設置的集中庫房。</p>
+          <p>獅子鄉的警察單位隸屬枋寮分局，分局設在隔壁的枋寮鄉。</p>
+        </div></div>
+        <div class="t3x-step" data-step="3"><div class="t3x-card">
+          <p class="t3x-kicker">第三關：申請</p>
+          <p>申請要先送到派出所，再由派出所轉給縣政府。獅子鄉有獅子分駐所、內獅派出所、草埔派出所三個警察單位。</p>
+          <p>獵人是否得本人前往、要跑幾趟，本報仍在向當地查證。</p>
+        </div></div>
+        <div class="t3x-step" data-step="4"><div class="t3x-card">
+          <p class="t3x-kicker">第四關：審查與發照</p>
+          <p>縣政府受理後 20 日內決定准駁，而且每年只能申請一次。拿到許可後，獵人要委託代理商向內政部申請進口零件；組裝完成、經警察局查驗，縣府在 1 個月內發照。</p>
+          <p>縣政府和縣警察局都在屏東市。</p>
+        </div></div>
+        <div class="t3x-step" data-step="5"><div class="t3x-card">
+          <p>從部落出發，一把合法的甲式獵槍要經過訓練單位、警察分局、派出所、縣政府和代理商。哪些路必須本人親自跑、各要花多少時間，是這篇報導接下來要回答的問題。</p>
+          <p class="t3x-src">資料：《原住民漁民自製獵槍魚槍許可及管理辦法》第 3、6、7 條；新北市政府警察局〈原住民漁民自製獵槍魚槍許可及管理辦法 QA〉；原民會〈114 年度第二梯次原住民自製獵槍安全使用訓練招生簡章〉、新聞稿（2025-08-06）；自由時報（2025-06-02）；中央社（2026-06-11）；ETtoday（2023-04-06）。</p>
+          <p class="t3x-src t3x-cap"></p>
+        </div></div>
+      </div>
+    </section>
   </section>
 </main>
 <div style="height:30svh"></div>
@@ -123,5 +163,7 @@
 <script src="js/gun-sketch.js?v=20261112-2205b"></script>
 <script src="js/viz.js?v=20261112-2205b"></script>
 <script src="js/page.js?v=20261112-2205b"></script>
+<script type="importmap">{ "imports": { "three": "./js/lib/three.module.min.js" } }</script>
+<script type="module" src="js/terrain.js?v=20261206b"></script>
 </body>
 </html>
