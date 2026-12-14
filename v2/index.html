@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紙上的法律，山裡的現實（v2 草稿）</title>
+<meta name="claude:search" content="原住民自製獵槍新制專題網站的草稿原型。開場是捲動推進的夜間獵徑動畫，讀者可點擊射擊，接著以點陣圖與長條圖呈現新舊獵槍數量和安全訓練人數。紙張格線風格的捲動式互動新聞。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* v2 草稿：沿用舊站色彩變數。甲式＝深綠，乙式＝土褐 */
+:root {
+  --surface:#f6f3ec; --card:#fffdf8; --ink:#1d2126; --ink-2:#4f5054; --ink-3:#75767a;
+  --rule:#d9d3c4; --grid:rgba(120,105,75,.07);
+  --a:#2f6b4f; --a-dark:#22513b; --b:#9a5a2c; --b-dark:#7a4420; --hl:#b8431a; --old:#b3ac9c;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC",serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--surface);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;font-family:var(--body);font-size:17px;line-height:1.8}
+.n{font-family:var(--mono);font-weight:600}
+.tag{font:600 12px var(--mono);letter-spacing:.08em;color:var(--ink-3)}
+.todo{background:#fff3c4;border-bottom:1px dashed #b38b00;padding:0 3px}
+.ph{color:var(--ink-3);font-size:14px;line-height:1.7;margin:28px 0;padding:56px 0;text-align:center;background:linear-gradient(to bottom,transparent,rgba(120,105,75,.08),transparent)}
+
+/* ---------- 序章：手繪疊圖 ---------- */
+#intro{height:520vh;position:relative;background:#e6e1d6}
+#intro .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#intro .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#intro .layer.base{opacity:1}
+.title{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);text-align:center;color:#f6f3ec;
+  opacity:0;pointer-events:none;width:90%}
+.title h1{font-family:var(--serif);text-wrap:balance;word-break:keep-all;font-size:clamp(32px,6.4vw,68px);line-height:1.25;margin:0;
+  text-shadow:0 2px 24px rgba(10,14,10,.75),0 0 2px rgba(10,14,10,.6)}
+.title p{font-size:clamp(15px,2vw,20px);margin-top:10px;text-shadow:0 1px 12px rgba(10,14,10,.8)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(20,24,20,0),rgba(20,24,20,.55))}
+.cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);pointer-events:none;transition:opacity .4s}
+.cue svg{display:block;fill:none;stroke:#f6f3ec;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.cue path{animation:cue 1.8s ease-in-out infinite;opacity:.2}
+.cue path+path{animation-delay:.3s}
+@keyframes cue{0%,100%{opacity:.15;transform:translateY(-3px)}50%{opacity:1;transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.cue path{animation:none;opacity:.85}}
+
+/* ---------- 夜間山徑動畫（分鏡 1–2） ---------- */
+#night{height:220vh;position:relative;background:#1d1f1c}
+#night .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#night canvas{display:block;width:100%;height:100%}
+#night .ctrl{position:absolute;right:18px;bottom:16px;display:flex;gap:6px}
+#night .ctrl button{background:none;border:0;padding:10px;cursor:pointer;opacity:.6;transition:opacity .2s;line-height:0}
+#night .ctrl button:hover,#night .ctrl button:focus-visible{opacity:1}
+#night .ctrl button:focus-visible{outline:1.5px solid #f6f3ec;outline-offset:2px;border-radius:50%}
+#night .ctrl svg{width:22px;height:22px;fill:#f6f3ec;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+
+/* ---------- 內文 ---------- */
+main{max-width:720px;margin:0 auto;padding:0 20px 120px}
+section.ch{padding-top:90px}
+section.ch h2{font-size:26px;line-height:1.45;margin:6px 0 18px}
+.card{margin:44px 0}
+.card h3{margin:0 0 8px;font-size:18px}
+.src{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.6}
+p+p{margin-top:1em}
+.beat{font:600 11px var(--mono);color:var(--hl);display:block;margin-bottom:4px}
+
+/* 點陣圖 */
+#dots{width:100%;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+/* 長條 */
+.bars .row{display:grid;grid-template-columns:8.5em 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.bars .track{background:#ece8de;height:22px;position:relative;margin-right:8.5em}
+.bars .fill{height:100%;width:0;transition:width 1.2s ease}
+.bars .val{position:absolute;left:calc(100% + 6px);top:0;font:600 13px var(--mono);white-space:nowrap}
+.bars .fill.on{width:var(--w)}
+
+/* 比較 */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.compare div{font-size:14px;line-height:1.7}
+.compare h4{margin:0 0 6px;font-size:15px}
+.compare .A h4{color:var(--a-dark)} .compare .B h4{color:var(--b-dark)} .compare .O h4{color:var(--ink-3)}
+@media (max-width:600px){.compare{grid-template-columns:1fr}}
+
+.ending{background:#07090a;color:#eee8da;padding:120px 20px;text-align:center}
+.ending blockquote{font-family:var(--serif);font-size:clamp(22px,4vw,32px);margin:0 auto;max-width:640px}
+@media (prefers-reduced-motion:reduce){.bars .fill{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ===================== 序章（分鏡 0）：小徑 → 長草 → 長樹 → 上色 → 標題 ===================== -->
+<section id="intro" aria-label="序章">
+  <div class="stage">
+    <img class="layer base" src="img/s00-1-path.jpg" alt="">
+    <img class="layer" src="img/s00-2-grass.jpg" alt="">
+    <img class="layer" src="img/s00-3-trees.jpg" alt="">
+    <img class="layer" src="img/s00-4-color.jpg" alt="山間小徑，兩旁長草，彎曲的樹枝橫過上方">
+    <div class="title" id="title">
+      <h1>紙上的法律，山裡的現實</h1>
+      <p>原民獵槍新制上路後的平行時空</p>
+    </div>
+    <div class="fade" aria-hidden="true"></div>
+    <div class="cue" id="cue" aria-hidden="true">
+      <svg viewBox="0 0 40 30" width="34" height="26"><path d="M8 4l12 10 12-10"/><path d="M8 15l12 10 12-10"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 夜間山徑動畫（分鏡 1–2）：設定檔 forest-animation-config.json ===================== -->
+<section id="night" aria-label="夜間山徑：黑暗中亮起五對眼睛">
+  <div class="stage">
+    <canvas id="nightCv" role="img" aria-label="第一人稱走在夜間山徑，林間陸續亮起五對反光的眼睛"></canvas>
+    <div class="ctrl">
+      <button id="nPlay" aria-label="暫停"><svg viewBox="0 0 24 24"><path id="nPlayIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+      <button id="nReplay" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- ===================== 第一章（分鏡 5–7） ===================== -->
+  <section class="ch" id="ch1">
+    <span class="tag">第一章</span>
+    <h2>新制來了</h2>
+    <span class="beat">分鏡 5</span>
+    <p><span class="todo">［暐喬撰寫］</span>2025 年 3 月 15 日，內政部、國防部、原民會共同發布新的自製獵槍管理辦法<span class="todo">（全名待核）</span>：新增可進口零件組裝的「甲式」，以及須具備護弓、保險並通過檢測的「乙式」；舊制取得槍證的獵槍仍然合法。</p>
+
+    <div class="card">
+      <span class="beat">分鏡 6</span>
+      <h3>新制上路快兩年，換槍的人有多少？</h3>
+      <canvas id="dots" aria-label="點陣圖：舊式 7552 把、甲式 47 把、乙式 8 把" role="img"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--old)"></i>舊制登記獵槍 <span class="n">7,552</span></span>
+        <span><i style="background:var(--a)"></i>甲式 <span class="n">47</span></span>
+        <span><i style="background:var(--b)"></i>乙式通過檢測 <span class="n">8</span></span>
+      </div>
+      <p class="src">一點代表一把槍。來源：原民會（7,552，時間點待核）；甲式、乙式數字來源待補。<span class="todo">待核：單位是「把」還是「人」；7,552 與立委質詢「將近 7,500」（2025 年底）不同時點。</span></p>
+    </div>
+
+    <div class="card">
+      <span class="beat">分鏡 7</span>
+      <h3>要先上完安全訓練，才能申請</h3>
+      <div class="bars" id="bars">
+        <div class="row"><span>持有獵槍人數</span><div class="track"><div class="fill" style="--w:100%;background:var(--old)"><span class="val">約 4,005 人</span></div></div></div>
+        <div class="row"><span>115 年規劃名額</span><div class="track"><div class="fill" style="--w:49.9%;background:var(--ink-3)"><span class="val">2,000 人（40 場）</span></div></div></div>
+        <div class="row"><span>2025 年通過訓練</span><div class="track"><div class="fill" style="--w:2.4%;background:var(--a)"><span class="val">98 人</span></div></div></div>
+      </div>
+      <p class="src">來源：立法院 iVOD 167155 王美惠委員質詢（4,005、98，2025 年底）；2,000 名額出自文稿，來源待補。<span class="todo">注意：4,005 是「持有獵槍人數」，文稿寫成「推估有狩獵需求」，口徑要改。</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== 第二章（分鏡 8–10） ===================== -->
+  <section class="ch" id="ch2">
+    <span class="tag">第二章</span>
+    <h2>甲式、乙式、舊式，差在哪裡</h2>
+    <span class="beat">分鏡 8</span>
+    <p><span class="todo">［暐喬撰寫］</span>警政署認為，舊式獵槍缺少護弓和保險，容易誤擊、走火。<span class="todo">（警政署無法提供事故件數，不寫成已證實）</span></p>
+    <div class="ph">照片：乙式獵槍的護弓（綠圈）與保險（紅圈）<br>黃暐喬攝｜未授權公開前不放</div>
+
+    <span class="beat">分鏡 9</span>
+    <div class="compare">
+      <div class="A"><h4>甲式</h4>進口零件組裝的霰彈槍；子彈打出去分單顆、九顆、數十顆。</div>
+      <div class="B"><h4>乙式</h4>族人自製，須具護弓、保險並通過國防部檢測（含摔槍）。<span class="todo">定義待核</span></div>
+      <div class="O"><h4>舊式</h4>多為喜得釘改製的準後膛槍，用喜得釘短釘擊發。</div>
+    </div>
+    <div class="ph">照片：喜得釘短釘 vs 霰彈彈藥<br>黃暐喬攝｜未授權公開前不放</div>
+
+    <span class="beat">分鏡 10</span>
+    <div class="ph">動畫示意：乙式檢測（摔槍六次等）<br>待暐喬畫圖</div>
+  </section>
+
+  <!-- ===================== 第三章（分鏡 11） ===================== -->
+  <section class="ch" id="ch3">
+    <span class="tag">第三章</span>
+    <h2>門檻</h2>
+    <span class="beat">分鏡 11</span>
+    <p><span class="todo">［暐喬撰寫］</span>課程辦在靶場或城市，平日上課、線上報名、華語授課。</p>
+    <div class="card">
+      <h3>從部落搭火車去上課（2025 年第二梯次，嘉義市）</h3>
+      <div class="bars" id="rail">
+        <div class="row"><span>臺東</span><div class="track"><div class="fill" style="--w:100%;background:var(--b)"><span class="val">191 分鐘</span></div></div></div>
+        <div class="row"><span>高雄（那瑪夏）</span><div class="track"><div class="fill" style="--w:64.9%;background:var(--b)"><span class="val">124 分鐘</span></div></div></div>
+        <div class="row"><span>水里（信義鄉）</span><div class="track"><div class="fill" style="--w:58.1%;background:var(--b)"><span class="val">111 分鐘</span></div></div></div>
+      </div>
+      <p class="src">只算鐵路時間；部落到車站、車站到會場尚待查。來源：<code>data/rail_routes.csv</code>（2026-11-12 查詢）。<span class="todo">文稿寫靶場在「宜蘭、林口」，但資料顯示 2025 年兩梯次在林口頂福靶場與嘉義市，請核對。</span></p>
+    </div>
+    <div class="ph">選項：3D 獅子鄉地形 × 甲式申請流程（沿用舊站 <code>js/terrain.js</code>）<br>待暐喬決定是否放入</div>
+  </section>
+
+  <!-- ===================== 第四章（分鏡 12） ===================== -->
+  <section class="ch" id="ch4">
+    <span class="tag">第四章</span>
+    <h2>仍用舊式獵槍的理由</h2>
+    <span class="beat">分鏡 12</span>
+    <p><span class="todo">［暐喬撰寫］</span>偉安的墊片卡槽、Malivan 的槓動滑套退殼，都是獵人自己想出來的工藝。</p>
+    <div class="ph">互動：點選槍的部位看說明（墊片卡槽／滑套／槍托刻號）<br>待暐喬畫線稿</div>
+  </section>
+
+  <!-- ===================== 終章（分鏡 13） ===================== -->
+  <section class="ch" id="ch5">
+    <span class="tag">終章</span>
+    <h2>被山神祝福的人</h2>
+    <span class="beat">分鏡 13</span>
+    <p><span class="todo">［暐喬撰寫］</span>排灣族語的「獵人」，本意是被山神祝福的人；阿美族語的獵物 tama'，是山神與祖靈的禮物。</p>
+  </section>
+</main>
+
+<section class="ending">
+  <span class="beat" style="color:#ffb27a">分鏡 14</span>
+  <blockquote>「我覺得這把就夠用了，除非他壞掉。」</blockquote>
+  <p style="margin-top:14px;opacity:.7">——偉安（化名）</p>
+</section>
+
+<script>
+/* ========== 序章：依捲動進度疊圖 ========== */
+{
+  const intro = document.getElementById('intro');
+  const layers = [...intro.querySelectorAll('.layer')];
+  const title = document.getElementById('title'), cue = document.getElementById('cue');
+  const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+  // 每層淡入的捲動區間：長草、長樹、上色
+  const spans = [null, [.10,.26], [.32,.48], [.54,.70]];
+  function update(){
+    const r = intro.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight));
+    spans.forEach((sp,i) => { if (sp) layers[i].style.opacity = clamp((p-sp[0])/(sp[1]-sp[0])); });
+    title.style.opacity = clamp((p-.72)/.08);
+    cue.style.opacity = p > .95 ? 0 : 1;
+  }
+  addEventListener('scroll', update, {passive:true});
+  addEventListener('resize', update);
+  update();
+}
+
+/* ========== 夜間山徑動畫 ========== */
+{
+  const FALLBACK = {   "canvas": {     "width": 1920,     "height": 1080   },   "durationSeconds": 10,   "fps": 30,   "background": "img/s01-night-bg.jpg",   "finalFrame": "img/s01-night-final.jpg",   "camera": {     "anchor": [       940,       420     ],     "scaleStart": 1.055,     "scalePerSecond": 0.023,     "swayPx": 12,     "bobPx": 3.4,     "walkHz": 0.76,     "rollRadians": 0.0045,     "rollPhase": -0.3   },   "eyeStyle": {     "outerColor": "#e3e097",     "coreColor": "#fffff2",     "glowBlurPx": 9,     "fadeInSeconds": 0.35,     "secondEyeRadiusMultiplier": 0.82   },   "eyes": [     {       "x": 520,       "y": 440,       "gap": 30,       "radius": 4.2,       "rotationRadians": 0.18,       "appearSeconds": 0.15,       "blinkSeconds": 3     },     {       "x": 1120,       "y": 310,       "gap": 25,       "radius": 3.5,       "rotationRadians": -0.12,       "appearSeconds": 0.35,       "blinkSeconds": 3.91     },     {       "x": 1430,       "y": 610,       "gap": 35,       "radius": 5,       "rotationRadians": 0.13,       "appearSeconds": 0.55,       "blinkSeconds": 4.82     },     {       "x": 750,       "y": 180,       "gap": 22,       "radius": 3,       "rotationRadians": -0.2,       "appearSeconds": 0.75,       "blinkSeconds": 5.73     },     {       "x": 1550,       "y": 245,       "gap": 29,       "radius": 3.8,       "rotationRadians": 0.28,       "appearSeconds": 0.95,       "blinkSeconds": 6.64     }   ] };
+  const sec = document.getElementById('night'), cv = document.getElementById('nightCv'), ctx = cv.getContext('2d');
+  const btnPlay = document.getElementById('nPlay'), icon = document.getElementById('nPlayIcon'), btnReplay = document.getElementById('nReplay');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', PLAY = 'M8 5v14l11-7z';
+  let C, bg, finalImg, t = 0, playing = false, started = false, last = 0, W = 0, H = 0;
+
+  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+  const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+
+  function resize(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+
+  // 1920×1080 基準座標 → 容器：等比例縮放、填滿畫面，以鏡頭錨點為中心裁切
+  function fit(){
+    const bw = C.canvas.width, bh = C.canvas.height, s = Math.max(W/bw, H/bh);
+    const ax = C.camera.anchor[0];
+    let ox = W/2 - ax*s; ox = Math.min(0, Math.max(W - bw*s, ox));
+    const oy = (H - bh*s) / 2;
+    return {s, ox, oy};
+  }
+
+  // 鏡頭：左右晃動、上下起伏、輕微旋轉、慢慢放大（背景與眼睛共用）
+  function camera(time){
+    const k = C.camera, ph = time * k.walkHz * Math.PI * 2;
+    return {
+      sx: k.swayPx * Math.sin(ph),
+      by: -k.bobPx * Math.cos(ph*2),
+      rot: -k.rollRadians * Math.sin(ph + k.rollPhase),
+      sc: k.scaleStart + k.scalePerSecond * time
+    };
+  }
+
+  function eye(x, y, r, open, alpha){
+    const st = C.eyeStyle;
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(1, Math.max(open, .06));
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = st.outerColor; ctx.shadowBlur = st.glowBlurPx;
+    ctx.fillStyle = st.outerColor; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = st.coreColor; ctx.beginPath(); ctx.arc(0,0,r*.55,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(){
+    if (!C || !W) return;
+    const f = fit();
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+    const dpr = cv.width / W;
+    ctx.setTransform(dpr*f.s,0,0,dpr*f.s,dpr*f.ox,dpr*f.oy);
+
+    if (reduce.matches){ ctx.drawImage(finalImg, 0, 0); return; }
+
+    const c = camera(t), [ax, ay] = C.camera.anchor;
+    ctx.translate(ax + c.sx, ay + c.by); ctx.rotate(c.rot); ctx.scale(c.sc, c.sc); ctx.translate(-ax, -ay);
+    ctx.drawImage(bg, 0, 0);
+
+    const st = C.eyeStyle;
+    for (const e of C.eyes){
+      const a = clamp((t - e.appearSeconds) / st.fadeInSeconds);
+      if (a <= 0) continue;
+      const open = clamp((Math.abs(t - e.blinkSeconds) - .03) / .13);   // 約 0.3 秒的眨眼
+      const dx = Math.cos(e.rotationRadians) * e.gap / 2, dy = Math.sin(e.rotationRadians) * e.gap / 2;
+      eye(e.x - dx, e.y - dy, e.radius, open, a);
+      eye(e.x + dx, e.y + dy, e.radius * st.secondEyeRadiusMultiplier, open, a);
+    }
+  }
+
+  const END = () => (C.durationSeconds * C.fps - 1) / C.fps;   // 停在第 299 格
+  function setPlaying(v){
+    playing = v;
+    icon.setAttribute('d', v ? PAUSE : PLAY);
+    btnPlay.setAttribute('aria-label', v ? '暫停' : '播放');
+    if (v){ last = performance.now(); requestAnimationFrame(tick); }
+  }
+  function tick(now){
+    if (!playing) return;
+    t = Math.min(END(), t + (now - last) / 1000); last = now;
+    draw();
+    if (t >= END()) setPlaying(false); else requestAnimationFrame(tick);
+  }
+
+  btnPlay.addEventListener('click', () => {
+    if (reduce.matches) return;
+    if (t >= END()) t = 0;
+    setPlaying(!playing);
+  });
+  btnReplay.addEventListener('click', () => { if (reduce.matches) return; t = 0; setPlaying(true); });
+
+  (async () => {
+    try { C = await (await fetch('forest-animation-config.json')).json(); } catch { C = FALLBACK; }
+    [bg, finalImg] = await Promise.all([load(C.background), load(C.finalFrame)]);
+    if (reduce.matches){ t = END(); setPlaying(false); }
+    else { icon.setAttribute('d', PLAY); btnPlay.setAttribute('aria-label', '播放'); }
+    new ResizeObserver(resize).observe(cv);
+    // 進入畫面時自動播放一次
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting && !started && !reduce.matches){ started = true; t = 0; setPlaying(true); }
+    }), {threshold: .6});
+    io.observe(cv);
+    reduce.addEventListener('change', () => { if (reduce.matches){ setPlaying(false); t = END(); } draw(); });
+  })();
+}
+
+/* ========== 點陣圖：7552 / 47 / 8 ========== */
+(() => {
+  const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+  const data = [{n:47,c:'#2f6b4f'},{n:8,c:'#9a5a2c'},{n:7552,c:'#b3ac9c'}];
+  const total = data.reduce((s,d)=>s+d.n,0);
+  let shown = 0, started = false;
+  function size(){
+    const w = cv.clientWidth, dpr = Math.min(devicePixelRatio||1,2);
+    const step = w < 500 ? 4 : 5, cols = Math.floor(w/step), rows = Math.ceil(total/cols);
+    cv.style.height = rows*step + 'px';
+    cv.width = w*dpr; cv.height = rows*step*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {step, cols};
+  }
+  let g = size();
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    let i = 0;
+    for (const d of data){
+      ctx.fillStyle = d.c;
+      for (let k=0;k<d.n;k++,i++){
+        if (i >= shown) return;
+        const x = (i%g.cols)*g.step + g.step/2, y = Math.floor(i/g.cols)*g.step + g.step/2;
+        const r = d.n < 100 ? g.step*.5 : g.step*.32;
+        ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+      }
+    }
+  }
+  function tick(){ shown = Math.min(total, shown + (matchMedia('(prefers-reduced-motion: reduce)').matches ? total : 120)); draw(); if (shown < total) requestAnimationFrame(tick); }
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started){ started = true; tick(); } }), {threshold:.2}).observe(cv);
+  addEventListener('resize', () => { g = size(); draw(); });
+})();
+
+/* ========== 長條圖進場 ========== */
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('.fill').forEach(f => f.classList.add('on')); }), {threshold:.4})
+  .observe(document.getElementById('bars'));
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('.fill').forEach(f => f.classList.add('on')); }), {threshold:.4})
+  .observe(document.getElementById('rail'));
+</script>
+</body>
+</html>

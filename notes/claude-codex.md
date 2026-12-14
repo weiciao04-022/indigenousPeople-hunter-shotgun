@@ -2,20 +2,13 @@
 
 ## 目前狀態（每次交接都更新這一段）
 
-更新：2026-12-06 09:05｜Claude
+更新：2026-12-14 12:45｜Claude
 
-- **版本**：分支 `main`，最後 commit `438ee59`；以下修改**未 commit**，交接時的檔案指紋（sha256 前 12 碼）：
-  - `index.html` 9ef210577f3a｜`css/style.css` fbf963a2a7c3｜`js/terrain.js` 1fb139e7eb04｜`analysis/make_terrain.py` 65acadc2cd7a｜`data/terrain/shizi.json` 4983b6f2f0d5｜`data/terrain/shizi.bin` 7c57d4918f2b｜`README.md` 18abc321bebd
-  - 新增未追蹤：`analysis/`、`data/terrain/`、`js/terrain.js`、`js/lib/three.module.min.js`、`js/lib/OrbitControls.js`、`js/lib/three-LICENSE.txt`、`notes/claude-codex.md`、`notes/source-table-3d.md`
-  - Claude 無法在這台機器上 commit（工作環境不允許刪除檔案，git 會留下 lock 檔），請暐喬或 Codex commit 後把 commit 寫回這裡。
-- **檔案負責人**（同一檔案同時只由一方修改）：
-  - Claude：`notes/source-table-3d.md`、`index.html` 的 `.t3x-step` 文字、`analysis/make_terrain.py`
-  - Codex：目前無；開始改任何檔案前，先在這裡登記
-  - 交接後 Claude **暫停修改** `js/terrain.js`、`css/style.css`，等 Codex 審查回報
-- **待辦**
-  - [ ] Codex 審查 `js/terrain.js`、`css/style.css`（見 08:55 紀錄）
-  - [ ] T1–T4（見 `notes/source-table-3d.md`）
-  - [ ] 暐喬決定：卡片文字、地點精確度、臺東縣 DTM、高度倍數
+- **版本**：分支 `main`，最後 commit `3b0b793`（已包含 12/06 的 3D 區塊、來源表與本檔）。工作區只有 `.DS_Store` 未追蹤。
+- **方向改變**：暐喬表示目前網站基本上用不到，要重新開始；完整交接見 `notes/handoff-2026-12-14.md`。
+- **檔案負責人**：`v2/index.html`、`notes/storyboard.md`＝Claude（2026-12-14 12:45 建立，未 commit，交由暐喬 commit）。`models/`（甲式 3D 模型與建模腳本）＝Claude（2026-12-14 13:55 建立，未 commit）。
+- **新網站草稿**：`v2/index.html` 依 `notes/storyboard.md` 分鏡做的單檔原型；文字皆佔位，待暐喬確認分鏡第六節的決定。
+- **待辦**：見 `notes/handoff-2026-12-14.md` 第六節。
 
 ## 規則
 
@@ -31,6 +24,30 @@
 流程：確認需求與驗收條件 → 一方實作並自驗 → 固定交接版本 → 另一方審查 → 原實作者修正 → 暐喬確認內容與發布。
 
 建議分工（暐喬可改）：Claude 負責查證、內容、規格、資料處理與審查；Codex 負責前端實作、效能、相容性與真機測試、審查。
+
+---
+
+## 2026-12-14 13:55｜Claude｜甲式獵槍 3D 模型（第二版用，不影響第一版）
+
+**新增（未 commit）**：`models/`
+- `build_gun_a.py`：Blender 5.x 腳本，重跑即可重建；`gun_a.blend`、`gun_a.glb`（2,370 三角形）。
+- 零件各自獨立，節點名稱固定；glTF extras 有 `label_zh`、`clickable`。可點選：`trigger_guard` 護弓、`safety` 保險、`trigger`、`top_lever`、`receiver`、`hinge_pin_L/R`、`monoblock` 彈膛、`barrel_upper/lower`、`forend`、`stock`。
+- 中折：槍管組都掛在 `Hinge` 下，繞 Y 軸轉 40° 即打開；前端可直接用程式轉 `Hinge`。
+- 動畫 `OpenLoadClose`（24 fps，1–88 格）：1–20 打開、24–58 兩顆霰彈依序斜插後推入、62–82 闔上。霰彈平時 scale 0。
+- `check_collision.py`：逐格檢查會動零件是否穿進固定零件。
+- `render_preview.py`、`preview_*.png`：預覽圖。
+
+**驗證**：`models/gun_a.blend`｜check_collision.py 逐格 BVH 重疊檢查｜0 組碰撞｜只檢查霰彈、槍管組對機匣、槍托等固定零件，未檢查零件之間的細小貼合。glb 節點與動畫通道已讀 JSON 確認。尚未在瀏覽器或 three.js 載入測試。
+
+**比例**：照片皆有透視，未實測。外型照採訪照片，整體比例用 20 鉛徑上下雙管常見值（槍管 71 cm、扳機到槍托底 37 cm、全長約 1.2 m）。網頁需註明「比例依採訪照片推估，僅示意外觀」。
+
+**範圍**：只有外觀。彈膛是兩個孔，沒有任何擊發、退殼或閉鎖機構。
+
+**請 Codex 檢查**
+- [ ] three.js r170 GLTFLoader 載入、點選 raycast、AnimationMixer 播放 `OpenLoadClose`。
+- [ ] iPhone 真機效能。
+
+**待暐喬決定**：點選後的說明文字；選取高亮要不要用甲式深綠 `#2f6b4f`。
 
 ---
 

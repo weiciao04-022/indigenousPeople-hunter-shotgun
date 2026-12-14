@@ -1,0 +1,77 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "durationSeconds": 10,
+  "fps": 30,
+  "background": "img/s01-night-bg.jpg",
+  "finalFrame": "img/s01-night-final.jpg",
+  "camera": {
+    "anchor": [
+      940,
+      420
+    ],
+    "scaleStart": 1.055,
+    "scalePerSecond": 0.023,
+    "swayPx": 12,
+    "bobPx": 3.4,
+    "walkHz": 0.76,
+    "rollRadians": 0.0045,
+    "rollPhase": -0.3
+  },
+  "eyeStyle": {
+    "outerColor": "#e3e097",
+    "coreColor": "#fffff2",
+    "glowBlurPx": 9,
+    "fadeInSeconds": 0.35,
+    "secondEyeRadiusMultiplier": 0.82
+  },
+  "eyes": [
+    {
+      "x": 520,
+      "y": 440,
+      "gap": 30,
+      "radius": 4.2,
+      "rotationRadians": 0.18,
+      "appearSeconds": 0.15,
+      "blinkSeconds": 3
+    },
+    {
+      "x": 1120,
+      "y": 310,
+      "gap": 25,
+      "radius": 3.5,
+      "rotationRadians": -0.12,
+      "appearSeconds": 0.35,
+      "blinkSeconds": 3.91
+    },
+    {
+      "x": 1430,
+      "y": 610,
+      "gap": 35,
+      "radius": 5,
+      "rotationRadians": 0.13,
+      "appearSeconds": 0.55,
+      "blinkSeconds": 4.82
+    },
+    {
+      "x": 750,
+      "y": 180,
+      "gap": 22,
+      "radius": 3,
+      "rotationRadians": -0.2,
+      "appearSeconds": 0.75,
+      "blinkSeconds": 5.73
+    },
+    {
+      "x": 1550,
+      "y": 245,
+      "gap": 29,
+      "radius": 3.8,
+      "rotationRadians": 0.28,
+      "appearSeconds": 0.95,
+      "blinkSeconds": 6.64
+    }
+  ]
+}
