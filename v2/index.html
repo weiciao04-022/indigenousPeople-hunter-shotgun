@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原住民自製獵槍改革之路，更安全的狩獵傳統如何成為可能？</title>
-<meta name="claude:search" content="原住民自製獵槍新制的互動新聞專題網站。開場是手繪山徑逐層上色，接著是夜間獵徑動畫，讀者可在 10 秒內射擊林間發光的眼睛。內文為白底黑字長文，穿插滿版照片與隨捲動升起的文字圖卡、圖表與註解。">
+<meta name="claude:search" content="原住民自製獵槍新制的互動新聞專題網站。開場是手繪山徑逐層上色，接著是夜間獵徑動畫，讀者可在 10 秒內射擊林間發光的眼睛。內文為白底黑字長文，穿插滿版照片與隨捲動升起的文字圖卡、時間軸與註解，並有跟著捲動播放的射擊影片和可旋轉靠近的甲式獵槍 3D 模型。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
 <style>
 /* 版型參照〈當美被演算法定義〉：白底黑字、滿版照片＋圖卡捲入 */
 :root {
@@ -31,7 +32,7 @@ body{margin:0;color:var(--ink);background:#fff;font-family:var(--body);font-size
 #intro .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #intro .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 #intro .layer.base{opacity:1}
-.title{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);text-align:center;color:#f6f3ec;
+.title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#f6f3ec;
   opacity:0;pointer-events:none;width:90%}
 .title h1{font-family:var(--serif);text-wrap:balance;word-break:keep-all;font-size:clamp(32px,6.4vw,68px);line-height:1.25;margin:0;
   text-shadow:0 2px 24px rgba(10,14,10,.75),0 0 2px rgba(10,14,10,.6)}
@@ -103,21 +104,61 @@ p+p{margin-top:1em}
 figure{margin:36px 0}
 figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;letter-spacing:.02em}
 .chart .ct{font-weight:700;font-size:18px;margin-bottom:10px}
+/* 甲式獵槍段落 */
+.jia{position:relative;width:100vw;margin:56px calc(50% - 50vw) 64px;height:1000svh;background:#060505}
+.jia-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060505}
+.jia-v,.jia-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.jia-3d,#jiaV2{opacity:0}
+.jia-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.45))}
+.jia-note{position:absolute;left:clamp(16px,3vw,40px);top:24px;margin:0;color:rgba(255,255,255,.6);font-size:13px;opacity:0}
+.jia-tags span{position:absolute;left:0;top:0;margin:-34px 0 0 10px;padding:4px 10px;font-size:15px;font-weight:700;color:#000;background:#fff;
+  opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.jia-tags span::before{content:"";position:absolute;left:-10px;top:100%;width:10px;height:22px;border-left:1.5px solid #fff;border-top:1.5px solid #fff;transform:skewX(-25deg);transform-origin:0 0}
+.jia-tags span.on{opacity:1}
+.jia-photo{position:absolute;right:clamp(20px,5vw,80px);top:50%;width:min(340px,36vw);margin:0;transform:translate(120%,-50%);opacity:0;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.jia-photo.on{transform:translate(0,-50%);opacity:1}
+.jia-photo img{display:block;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.jia-photo figcaption{color:rgba(255,255,255,.85);font-size:13px;margin-top:8px}
+#jiaCap{transition:opacity .3s}
+@media (max-width:700px){
+  .jia{height:900svh}
+  .jia-photo{top:auto;bottom:6%;right:5vw;width:46vw;transform:translate(130%,0)}
+  .jia-photo.on{transform:none}
+  .jia-v{object-position:62% center}
+}
+/* 時間軸（捲動時線條往下長，事件依序出現） */
+.tl{margin:56px 0}
+.tl-title{font-size:22px;font-weight:700;line-height:1.5;margin:0 0 28px}
+.tl-body{position:relative;padding-left:44px}
+.tl-track{position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:#e6e6e6}
+.tl-fill{display:block;width:100%;height:0;background:#000}
+.tl ol{list-style:none;margin:0;padding:0}
+.tl li{position:relative;margin:0 0 40px;opacity:.15;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.tl li.on{opacity:1;transform:none}
+.tl li::before{content:"";position:absolute;left:-41px;top:.45em;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #000;transition:background .3s}
+.tl li.on::before{background:#000}
+.tl li b{display:block;font-size:19px;line-height:1.6}
+.tl li span{display:block;font-size:16px;color:var(--ink-3);margin-top:4px;line-height:1.7}
+.tl li.gap::before{display:none}
+.tl li.gap em{display:block;font-style:normal;font-weight:700;font-size:16px;padding:12px 16px;background:#f2f2f2;border-left:3px dashed #000;margin-left:-32px}
+@media (prefers-reduced-motion:reduce){.tl li{transition:none}}
 /* 滿版照片＋圖卡捲入 */
-.fb{position:relative;width:100vw;margin:56px calc(50% - 50vw) 64px;height:230svh;background:#060505}
+.fb{--n:1;position:relative;width:100vw;margin:56px calc(50% - 50vw) 64px;height:calc(100svh + var(--n) * 130svh);background:#060505}
 .fb-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060505}
 .fb-sticky::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,.14),rgba(0,0,0,.54)),linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.06))}
-.fb-sticky>img{display:block;width:100%;height:100%;object-fit:cover}
+.fb-sticky>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.fb-sticky>img+img{opacity:var(--fb-io,0)}
 .fb-card{position:absolute;z-index:1;top:50%;width:min(560px,calc(100vw - 72px));margin:0;padding:.9em 1.05em;color:#fff;
   background:rgba(8,6,6,.48);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   box-shadow:0 28px 60px rgba(0,0,0,.28);font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:2;
   transform:translate3d(0,calc(-50% + var(--fb-y,85vh)),0);opacity:var(--fb-o,0);will-change:transform,opacity}
 .fb-card.right{right:clamp(28px,7vw,120px)} .fb-card.left{left:clamp(28px,7vw,120px)}
 .fb-card p{margin:0}
-.fb-cap{position:absolute;z-index:1;left:clamp(16px,3vw,40px);bottom:16px;margin:0;max-width:min(640px,80vw);color:rgba(255,255,255,.8);font-size:13px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.fb-cap{transition:none;position:absolute;z-index:1;left:clamp(16px,3vw,40px);bottom:16px;margin:0;max-width:min(640px,80vw);color:rgba(255,255,255,.8);font-size:13px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 @media (max-width:700px){
-  .fb{height:210svh}
+  .fb{height:calc(100svh + var(--n) * 110svh)}
   .fb-card.right,.fb-card.left{left:7vw;right:7vw;width:auto;padding:18px 20px;font-size:1rem;line-height:1.8}
   body{font-size:18px}
 }
@@ -180,15 +221,41 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
   <!-- 「安全不能妥協」：歷史、警政署、護弓保險、彈藥（分鏡 8–10） -->
   <section class="ch" id="ch2">
     <h2>「安全不能妥協」：制式獵槍重回，確保用槍更安全</h2>
-    <section class="fb" data-fb aria-label="Jiru 舉槍射擊，槍口冒出硝煙">
-      <div class="fb-sticky">
-        <img src="img/photo/jiru-04118.jpg" alt="Jiru 舉槍射擊，槍口冒出硝煙" loading="lazy" style="object-position:60% center">
-        <div class="fb-card left" data-fb-card><p>山的另一端，來自花蓮光復阿美族沙荖部落的Jiru拿起新的甲式獵槍，他將槍托放上肩膀，在一塊蔓草叢生的空地示範進口霰彈獵槍的射擊。面朝海岸山脈，他撥開保險鈕、槍管折半露出彈膛、塞入兩顆獨彈、折回槍管關保險、扣下板機——一聲轟響，緊靠槍柄的身軀因後座力一震，槍口隨即逸出灰色硝煙。</p></div>
-        <p class="fb-cap">圖／黃暐喬攝</p>
+    <!-- 甲式獵槍：滾動式影片 → 3D 模型（邊裝彈邊旋轉靠近）→ 模擬射擊 → 滾動式影片 -->
+    <section class="jia" id="jia" aria-label="甲式自製獵槍：Jiru 射擊影片與 3D 模型">
+      <div class="jia-stage">
+        <video class="jia-v" id="jiaV1" src="video/jia-wide.mp4" poster="video/jia-wide-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <canvas class="jia-3d" id="jia3d" role="img" aria-label="甲式自製獵槍 3D 模型：槍管折開、裝入兩顆子彈、合上，鏡頭逐漸靠近保險與護弓"></canvas>
+        <video class="jia-v" id="jiaV2" src="video/jia-close.mp4" poster="video/jia-close-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="jia-shade" aria-hidden="true"></div>
+        <p class="jia-note" id="jiaNote">甲式自製獵槍 3D 模型｜尺寸依照片推估，僅供示意</p>
+        <div class="jia-tags" id="jiaTags" aria-hidden="true">
+          <span data-tag="monoblock">彈膛</span>
+          <span data-tag="safety">保險</span>
+          <span data-tag="trigger_guard">護弓</span>
+        </div>
+        <figure class="jia-photo" data-photo="monoblock"><img src="img/photo/jia-chamber.jpg" alt="Jiru 的甲式獵槍折開後露出上下兩個彈膛" loading="lazy"><figcaption>彈膛｜圖／黃暐喬攝</figcaption></figure>
+        <figure class="jia-photo" data-photo="safety"><img src="img/photo/jia-safety.jpg" alt="甲式獵槍槍頸上方的保險鈕，標有 S 字樣" loading="lazy"><figcaption>保險｜圖／黃暐喬攝</figcaption></figure>
+        <figure class="jia-photo" data-photo="trigger_guard"><img src="img/photo/jia-guard.jpg" alt="手指扣在甲式獵槍扳機前，扳機外圍是護弓" loading="lazy"><figcaption>護弓｜圖／黃暐喬攝</figcaption></figure>
+        <div class="fb-card left" id="jiaCard1"><p>山的另一端，來自花蓮光復阿美族沙荖部落的Jiru拿起新的甲式獵槍，他將槍托放上肩膀，在一塊蔓草叢生的空地示範進口霰彈獵槍的射擊。面朝海岸山脈，他撥開保險鈕、槍管折半露出彈膛、塞入兩顆獨彈、折回槍管關保險、扣下板機——一聲轟響，緊靠槍柄的身軀因後座力一震，槍口隨即逸出灰色硝煙。</p></div>
+        <div class="fb-card right" id="jiaCard2"><p>Jiru手上的甲式獵槍，全台僅有47把，由國外軍工廠產製、檢驗，屬於新制後內政部許可購置的23款甲式獵槍之一。然而，制式獵槍並非第一次出現在台灣。獵槍的進入最早能追溯至荷蘭統治時期，直到日治時期政府沒收原民獵槍，又為避免缺乏狩獵工具造成民怨，首次以官方名義引入制式獵槍。</p></div>
+        <p class="fb-cap" id="jiaCap">影片／黃暐喬攝</p>
       </div>
     </section>
-    <p>Jiru手上的甲式獵槍，全台僅有47把，由國外軍工廠產製、檢驗，屬於新制後內政部許可購置的23款甲式獵槍之一。然而，制式獵槍並非第一次出現在台灣。獵槍的進入最早能追溯至荷蘭統治時期，直到日治時期政府沒收原民獵槍，又為避免缺乏狩獵工具造成民怨，首次以官方名義引入制式獵槍。</p>
-    <figure class="photo"><img src="img/chart/timeline.jpg" alt="時間軸：原民自製獵槍過去地位模糊，新制重新確立合法定義" loading="lazy"><figcaption>圖表製作/陳心容</figcaption></figure>
+    <figure class="tl" data-tl>
+      <p class="tl-title">原民自製獵槍過去地位模糊，新制重新確立合法定義</p>
+      <div class="tl-body">
+        <div class="tl-track" aria-hidden="true"><span class="tl-fill" data-tl-fill></span></div>
+        <ol>
+          <li data-tl-item><b>16-18世紀，制式前膛獵槍隨殖民政權進入台灣</b><span>中、西式火繩槍、燧發槍、銅帽擊發槍等</span></li>
+          <li data-tl-item><b>日治時期至1940年，制式後膛獵槍出現</b><span>溫徹斯特連發槍、村田步槍等</span></li>
+          <li data-tl-item><b>1980年代，因治安不良《槍砲彈藥管制條例》公布</b><span>全面禁槍，部落制式獵槍被收繳</span></li>
+          <li class="gap" data-tl-item><em>原民自行利用零件組裝獵槍，自製獵槍主流化</em></li>
+          <li data-tl-item><b>2014年，因王光祿事件再修《槍砲彈藥管制條例》開放使用喜得釘準後膛槍</b><span>基於文化權，申請許可的前提下可使用<br>獵槍黑數難掌握</span></li>
+        </ol>
+      </div>
+      <figcaption>參考資料：陳宗仁〈近代台灣原住民圖像中的槍—兼論槍枝的傳入、流通與使用〉（2005）、孟憲輝〈原住民自製獵槍管理問題之探討〉（2017）<br>圖表製作/陳心容</figcaption>
+    </figure>
     <p>1983 年因重大社會案件催生《槍砲彈藥刀械管制條例》，原民取得制式子彈受限，導致了火繩槍、自行改製的「前膛式獵槍」的出現，也就是須自行抓量火藥、從槍口與彈丸同時填入，高度仰賴獵人經驗。儘管1997 年《生活習慣特殊國民獵槍魚槍刀械管理辦法》公布，也只為就地合法前述槍枝，並無回到使用制式槍枝的時代。</p>
     <p>目前原民社會常見的，多半以俗稱「喜得釘」的工業用打釘槍改製，從槍管口塞入彈丸，再從槍管後方開口（後膛）塞入喜得釘的「準後膛槍」，安全性雖提升，仍不及使用制式子彈（火藥、彈頭與彈殼合為一體）、當代廣泛流通的後膛槍。博士論文以原住民狩獵為題、現任地球公民基金會議題部主任的呂翊齊指出，《槍炮條例》未制定前，原民狩獵僅受《狩獵法》規範較為寬鬆，「現在則是慢慢地又要自由，可是還是沒有比五、六〇年代自由。」</p>
     <figure class="photo"><img src="img/chart/gun-types.jpg" alt="表格：前膛槍、準後膛槍、後膛槍的彈藥裝填、安全風險與法律定位" loading="lazy"><figcaption>圖表製作/陳心容</figcaption></figure>
@@ -203,24 +270,6 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
   <!-- 門檻：安全訓練課程（分鏡 7、11） -->
   <section class="ch" id="ch3">
     <p>新制後要申請獵槍，皆需通過官方安全訓練課程。根據立法委員王美惠質詢指出，至去年12月底已登記的獵槍將近 7,500 支，能推估大約 4,005 人有狩獵需求。然而課程第一年僅辦兩場、共100人參與，直到2026年12月底前，更是一場未辦。原住民族委員會年末公布將加開40場、預計2000人參與。然而課程皆辦在位於宜蘭、林口等地的靶場，對許多族人交通不便，僅在平日授課、線上報名與全國語的形式都成為族人取得新式槍枝的門檻。</p>
-    <figure class="chart">
-      <p class="ct">要先上完安全訓練，才能申請</p>
-      <div class="bars" id="bars">
-        <div class="row"><span>持有獵槍人數</span><div class="track"><div class="fill" style="--w:100%;background:var(--old)"><span class="val">約 4,005 人</span></div></div></div>
-        <div class="row"><span>115 年規劃名額</span><div class="track"><div class="fill" style="--w:49.9%;background:var(--ink-3)"><span class="val">2,000 人</span></div></div></div>
-        <div class="row"><span>2025 年通過訓練</span><div class="track"><div class="fill" style="--w:2.4%;background:var(--a)"><span class="val">98 人</span></div></div></div>
-      </div>
-      <figcaption>資料來源：立法院 iVOD 167155 王美惠委員質詢（4,005、98，2025 年底）；2,000 名額來源待補。</figcaption>
-    </figure>
-    <figure class="chart">
-      <p class="ct">從部落搭火車去上課（2025 年第二梯次，嘉義市）</p>
-      <div class="bars" id="rail">
-        <div class="row"><span>臺東</span><div class="track"><div class="fill" style="--w:100%;background:var(--b)"><span class="val">191 分鐘</span></div></div></div>
-        <div class="row"><span>高雄（那瑪夏）</span><div class="track"><div class="fill" style="--w:64.9%;background:var(--b)"><span class="val">124 分鐘</span></div></div></div>
-        <div class="row"><span>水里（信義鄉）</span><div class="track"><div class="fill" style="--w:58.1%;background:var(--b)"><span class="val">111 分鐘</span></div></div></div>
-      </div>
-      <figcaption>只計鐵路時間，部落到車站、車站到會場未計。資料來源：臺鐵時刻表（2026-11-12 查詢）。</figcaption>
-    </figure>
     <p>政府以安全為訴求，族人只覺得程序繁冗。「對老人來講，我幹嘛還要去？我就是一把槍拿去山上，還要拿到證才能合法擁有槍支？」住在那瑪夏區南沙魯里的獵人 Tahai Isnankuan 說，參加前兩場安全訓練的族人以年輕人為主，拿到甲式獵槍的更少之又少——整個高雄市只有一把，是那瑪夏區一名年輕族人，平時在山下工作，拿到槍後一次都沒用。</p>
     <p>Tahai 說，包含自己在內的族人其實都想要甲式獵槍，「我們這邊有人從聽到說要有進口槍，一直等，等到死掉了都還沒有。他說一直期待有那把槍上山，比較安全。」</p>
   </section>
@@ -230,25 +279,17 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
     <h2>新制後的平行時空：仍使用舊式獵槍的族人們</h2>
     <p>槍枝在大眾眼中或許只是狩獵工具，但對一些原住民來說，製槍的技藝是不同的狩獵習慣和生活經驗的結合。偉安身為國軍現役，便從軍規步槍得到修改退殼零件靈感：「我們部隊的槍都會有槍機頭，前面有一個退殼鉤，它的用意就是扣住<button class="anno" aria-expanded="false" aria-controls="anno1">底火<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>這邊。這個凸出來的地方是一個小鐵鉤，擊發後往後拉的時候，也會把它拉出來。」</p>
     <div class="anno-box" id="anno1" hidden><b>底火</b>負責引燃火藥以推動子彈射出的裝置</div>
-    <section class="fb" data-fb aria-label="手掌上的一顆喜得釘">
+    <section class="fb" data-fb style="--n:3" aria-label="手掌上的一顆喜得釘；Malivan 自製獵槍的槓桿與槍機特寫；木架上陳列的兩把自製獵槍">
       <div class="fb-sticky">
-        <img src="img/photo/nail-palm.jpg" alt="手掌上的一顆喜得釘" loading="lazy" style="object-position:center">
+        <img data-fb-img src="img/photo/nail-palm.jpg" alt="手掌上的一顆喜得釘" loading="lazy" style="object-position:center">
+        <img data-fb-img src="img/photo/mal-03673.jpg" alt="Malivan 自製獵槍的槓桿與槍機特寫" loading="lazy" style="object-position:center">
+        <img data-fb-img src="img/photo/malivan-rack.jpg" alt="木架上陳列的兩把自製獵槍" loading="lazy" style="object-position:center">
         <div class="fb-card right" data-fb-card><p>傳統喜得釘擊發後，必須另外拿通槍條把底火通出來，為省去繁瑣步驟，他自己研發出墊片卡槽的巧思——將1mm加厚到2mm的鐵片打洞、拿銼刀修磨出剛好的尺寸來卡住底火，太鬆就點快乾固定，讓退殼變得更迅速。</p></div>
-        <p class="fb-cap">獵人展示傳統狩獵所使用的彈藥，體積小巧，外觀呈金屬色澤，頂端帶有收束狀的紋路。圖／ 顏貝恩攝</p>
-      </div>
-    </section>
-    <section class="fb" data-fb aria-label="Malivan 自製獵槍的槓桿與槍機特寫">
-      <div class="fb-sticky">
-        <img src="img/photo/mal-03673.jpg" alt="Malivan 自製獵槍的槓桿與槍機特寫" loading="lazy" style="object-position:center">
         <div class="fb-card left" data-fb-card><p>Malivan的槍也具有同樣的巧思。他最引以為傲的，莫過於自創的槓動式滑套自動退殼系統，這套設計結合了美國溫徹斯特步槍結構，以及暑假回部落看見大家玩竹筒水槍的推拉動作，讓他靈機一動：「把手向前、滑套向後，剛好跟竹筒水槍很像，就可以把喜得釘彈殼退出來，不需要通槍條。」</p></div>
-        <p class="fb-cap">圖／黃暐喬攝</p>
-      </div>
-    </section>
-    <section class="fb" data-fb aria-label="木架上陳列的兩把自製獵槍">
-      <div class="fb-sticky">
-        <img src="img/photo/malivan-rack.jpg" alt="木架上陳列的兩把自製獵槍" loading="lazy" style="object-position:center">
         <div class="fb-card right" data-fb-card><p>這些心血與創意的結晶，在法規下卻不被重視。在舊制申請槍證時，部分縣市警方會直接在木製槍托上刻下槍號，談起這段經歷，Malivan表示：「我就跟議員講說，我們辛辛苦苦做的工藝品，你大筆一揮，就刻成這個樣子。」甚至有族人只是在槍托雕花，就被認定為違規改造而遭到沒收。</p></div>
-        <p class="fb-cap">木架上陳列著Malivan的自製獵槍，木製槍身刻有細緻的菱形紋路，展現部落傳統狩獵文化與工藝特色。 圖／ 顏貝恩攝</p>
+        <p class="fb-cap" data-fb-cap>獵人展示傳統狩獵所使用的彈藥，體積小巧，外觀呈金屬色澤，頂端帶有收束狀的紋路。圖／ 顏貝恩攝</p>
+        <p class="fb-cap" data-fb-cap>圖／黃暐喬攝</p>
+        <p class="fb-cap" data-fb-cap>木架上陳列著Malivan的自製獵槍，木製槍身刻有細緻的菱形紋路，展現部落傳統狩獵文化與工藝特色。 圖／ 顏貝恩攝</p>
       </div>
     </section>
   </section>
@@ -259,11 +300,11 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
     <p>然而，學會用槍和成為獵人是兩回事。屏東縣霧臺鄉大武村長麥庸正表示：「真正的獵人，並不只是懂得使用獵槍，更重要的是了解山林、熟悉土地、尊重動物生命，知道祖靈留下的禁忌與規範，也懂得上山前的預兆，以及狩獵過程中應有的倫理與道德。」</p>
     <p>獵人對於他而言，他擔心的不是傳統獵槍會不會被新的工具取代，而是當工具越來越進步，真正懂得山林、尊重生命、理解狩獵文化的獵人，卻越來越少。</p>
     <p>在部落裡，獵人是具有聲望的角色，不僅要有豐富的打獵經驗，也要有分享獵物的精神，具有一定的文化意涵，因此為避免外界誤會，不少人不會自稱為獵人，Malivan便是其中一例。「有些人自己打過一兩隻飛鼠，就覺得它就是獵人。」即便有不少打獵經驗，他仍然認為：「像我這樣不是住在部落的、在研究，那我也不會說我是獵人。」</p>
-    <section class="fb" data-fb aria-label="夜間樹上的飛鼠，眼睛因頭燈照射發亮">
+    <section class="fb" data-fb style="--n:1" aria-label="夜間樹上的飛鼠，眼睛因頭燈照射發亮">
       <div class="fb-sticky">
-        <img src="img/photo/flying-squirrel.jpg" alt="夜間樹上的飛鼠，眼睛因頭燈照射發亮" loading="lazy" style="object-position:50% 45%">
+        <img data-fb-img src="img/photo/flying-squirrel.jpg" alt="夜間樹上的飛鼠，眼睛因頭燈照射發亮" loading="lazy" style="object-position:50% 45%">
         <div class="fb-card left" data-fb-card><p>原住民對獵人身分的敬重，體現在不同族語的說法裡。Malivan指出，卑南族語裡沒有「獵人」一詞，而是直接以「男子」或「男子氣概」稱呼；偉安也提到，排灣族語中的「獵人」，本意是指「被山神祝福的人」，並沒有可以直譯成中文的單詞；而在阿美族語中，獵物被稱為 tama&#x27;，原意是「山神與祖靈所賜予的禮物」。</p></div>
-        <p class="fb-cap">在偉安常去的獵場裡，飛鼠的眼睛在黑暗中，因為頭燈照射而發亮。   圖/顏貝恩攝</p>
+        <p class="fb-cap" data-fb-cap>在偉安常去的獵場裡，飛鼠的眼睛在黑暗中，因為頭燈照射而發亮。   圖/顏貝恩攝</p>
       </div>
     </section>
     <p>打獵的意義，也不是出於興趣或自身溫飽，而是基於「分享」的精神，將獵到的動物供部落族人溫飽。Tahai表示在布農族裡，男人會將一生的智慧傾注於狩獵期間，他也觀察到，會狩獵、有經驗的人通常擁有更多布農族特徵，「就是會分享，然後很少講話、也不大會說謊，會尊敬自然，然後不會很驕傲。」Tahai說。</p>
@@ -477,22 +518,49 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
 
 /* ========== 滿版照片：圖卡隨捲動進出、閱讀進度條 ========== */
 {
-  const fbs = [...document.querySelectorAll('[data-fb]')].map(sec => ({sec, card: sec.querySelector('[data-fb-card]')}));
+  const fbs = [...document.querySelectorAll('[data-fb]')].map(sec => ({sec,
+    imgs: [...sec.querySelectorAll('[data-fb-img]')], cards: [...sec.querySelectorAll('[data-fb-card]')], caps: [...sec.querySelectorAll('[data-fb-cap]')]}));
   const rp = document.getElementById('rp');
   let req = false;
+  const cl = v => Math.min(1, Math.max(0, v));
+  // 一個區塊可有多張照片：背景依序淡入替換，每張照片配一張圖卡從下方升起
   function update(){
     req = false;
-    fbs.forEach(({sec, card}) => {
-      const r = sec.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, sec.offsetHeight - innerHeight)));
-      card.style.setProperty('--fb-y', `${85 - p * 180}vh`);
-      card.style.setProperty('--fb-o', String(Math.min(1, p / .08, (1 - p) / .08)));
+    fbs.forEach(({sec, imgs, cards, caps}) => {
+      const n = cards.length, r = sec.getBoundingClientRect();
+      const p = cl(-r.top / Math.max(1, sec.offsetHeight - innerHeight)) * n;
+      cards.forEach((card, k) => {
+        const q = cl(p - k);
+        card.style.setProperty('--fb-y', `${85 - q * 180}vh`);
+        card.style.setProperty('--fb-o', String(Math.min(1, q / .08, (1 - q) / .08)));
+      });
+      const io = imgs.map((_, k) => k ? cl((p - k + .06) / .12) : 1);   // 換下一張圖卡前，背景淡入下一張照片
+      imgs.forEach((img, k) => { if (k) img.style.setProperty('--fb-io', String(io[k])); });
+      caps.forEach((cap, k) => { cap.style.opacity = String(io[k] * (1 - (io[k+1] || 0))); });
     });
     const max = document.documentElement.scrollHeight - innerHeight;
     rp.style.width = `${Math.min(100, scrollY / Math.max(1, max) * 100)}%`;
   }
   const ask = () => { if (!req){ req = true; requestAnimationFrame(update); } };
   addEventListener('scroll', ask, {passive:true}); addEventListener('resize', ask); update();
+}
+
+/* ========== 時間軸 ========== */
+{
+  const tl = document.querySelector('[data-tl]');
+  if (tl){
+    const fill = tl.querySelector('[data-tl-fill]'), track = fill.parentElement, items = [...tl.querySelectorAll('[data-tl-item]')];
+    let req = false;
+    const update = () => {
+      req = false;
+      const r = track.getBoundingClientRect(), line = innerHeight * .62;   // 線條長到畫面 62% 高度處
+      const h = Math.min(r.height, Math.max(0, line - r.top));
+      fill.style.height = h + 'px';
+      items.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top + 12 < line));
+    };
+    const ask = () => { if (!req){ req = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', ask, {passive:true}); addEventListener('resize', ask); update();
+  }
 }
 
 /* ========== 註解（點擊展開） ========== */
@@ -502,11 +570,180 @@ document.querySelectorAll('.anno').forEach(b => b.addEventListener('click', () =
   b.setAttribute('aria-expanded', open); box.hidden = !open;
 }));
 
-/* ========== 長條圖進場 ========== */
-new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('.fill').forEach(f => f.classList.add('on')); }), {threshold:.4})
-  .observe(document.getElementById('bars'));
-new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('.fill').forEach(f => f.classList.add('on')); }), {threshold:.4})
-  .observe(document.getElementById('rail'));
+</script>
+
+<script type="module">
+/* ========== 甲式獵槍段落 ========== */
+import * as THREE from 'three';
+import { GLTFLoader } from './js/lib/GLTFLoader.js';
+
+const sec = document.getElementById('jia');
+const v1 = document.getElementById('jiaV1'), v2 = document.getElementById('jiaV2'), cv = document.getElementById('jia3d');
+const card1 = document.getElementById('jiaCard1'), card2 = document.getElementById('jiaCard2'), cap = document.getElementById('jiaCap'), note = document.getElementById('jiaNote');
+const tags = [...document.querySelectorAll('[data-tag]')], photos = [...document.querySelectorAll('[data-photo]')];
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => cl((p - a) / (b - a));
+const ease = x => x < .5 ? 2*x*x : 1 - (-2*x + 2) ** 2 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// 捲動區間（整段 0→1）
+const S = { v1: [0, .18], toGun: [.18, .22], gun: [.22, .68], fire: [.68, .78], toV2: [.78, .82], v2: [.82, 1] };
+// 3D 段落內（0→1）：何時亮起哪個部位
+const PARTS = { monoblock: [.30, .52], safety: [.58, .76], trigger_guard: [.80, 1] };
+
+/* ---- three.js ---- */
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setClearColor(0x060505, 1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, .01, 20);
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0x2a2420, 1.3));
+const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(1.5, 2, 2.5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xbcd0ff, 1.4); rim.position.set(-2, 1, -2); scene.add(rim);
+
+const pivot = new THREE.Group(); scene.add(pivot);
+let mixer, clip, nodes = {}, muzzle = new THREE.Vector3(), ready = false;
+
+// 槍口火光與煙（只做外觀示意）
+function blobTexture(inner, outer){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: blobTexture('rgba(255,240,190,1)', 'rgba(255,140,40,0)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+const flashLight = new THREE.PointLight(0xffb060, 0, 1.5);
+const smokeMat = blobTexture('rgba(200,200,200,.55)', 'rgba(200,200,200,0)');
+const smoke = Array.from({ length: 10 }, (_, i) => {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeMat, transparent: true, depthWrite: false, opacity: 0 }));
+  s.userData = { dx: .04 + i * .05, dy: (i % 3) * .02, d: i * .025 }; return s;
+});
+scene.add(flash, flashLight, ...smoke);
+
+new GLTFLoader().load('models/gun_a.gltf.json', gltf => {
+  const root = gltf.scene;
+  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3());
+  root.position.sub(c);
+  pivot.add(root);
+  root.traverse(o => { if (o.name) nodes[o.name] = o; });
+  clip = gltf.animations[0];
+  mixer = new THREE.AnimationMixer(root);
+  const act = mixer.clipAction(clip); act.setLoop(THREE.LoopOnce); act.clampWhenFinished = true; act.play();
+  ready = true; resize(); update();
+});
+
+const worldCenter = name => {
+  const o = nodes[name]; if (!o) return new THREE.Vector3();
+  return new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+};
+
+function resize(){
+  const w = cv.clientWidth, h = cv.clientHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 46 : 30;           // 手機直式畫面放寬視角
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(() => { resize(); update(); }).observe(cv);
+
+/* ---- 每次捲動更新 ---- */
+function draw3d(p){
+  const g = seg(p, ...S.gun), f = seg(p, ...S.fire);
+  // 1. 裝彈動畫跟著捲動走
+  mixer.setTime(clip.duration * seg(g, .12, .62));
+  pivot.updateMatrixWorld(true);
+
+  // 2. 鏡頭：繞槍 360 度，半徑越來越小，焦點從整把槍移到機匣與護弓
+  const guard = worldCenter('trigger_guard'), receiver = worldCenter('receiver');
+  const focus = new THREE.Vector3().lerpVectors(receiver, guard, .5);
+  const e = ease(g);
+  const r = lerp(1.65, .32, e);
+  const th = -Math.PI / 2 + e * Math.PI * 2;                 // 從槍的側面開始，轉一圈回到側面
+  const target = new THREE.Vector3().lerpVectors(new THREE.Vector3(0, 0, 0), focus, e);
+  const camPos = new THREE.Vector3(target.x + Math.cos(th) * r, target.y + lerp(.32, .07, e), target.z + Math.sin(th) * r * -1);
+
+  // 3. 模擬射擊：鏡頭拉回看整把槍，扣扳機後槍身後座、槍口閃光冒煙
+  if (f > 0){
+    const back = ease(seg(f, 0, .35));
+    const portrait = cv.clientWidth < cv.clientHeight;
+    const wide = new THREE.Vector3(.02, .2, portrait ? 2.8 : 1.95), wideT = new THREE.Vector3(.04, 0, 0);
+    camPos.lerp(wide, back); target.lerp(wideT, back);
+  }
+  const shot = seg(f, .45, .5), after = seg(f, .5, 1);
+  const kick = shot >= 1 ? Math.exp(-after * 9) : shot;
+  pivot.position.set(-.035 * kick, 0, 0);
+  pivot.rotation.z = .07 * kick;
+  pivot.updateMatrixWorld(true);
+  const ch = nodes.choke_upper ? new THREE.Box3().setFromObject(nodes.choke_upper) : null;
+  if (ch) muzzle.set(ch.max.x + .01, (ch.min.y + ch.max.y) / 2, (ch.min.z + ch.max.z) / 2);
+  const fl = f > .45 ? Math.max(0, 1 - (f - .45) / .08) : 0;
+  flash.position.copy(muzzle); flash.scale.setScalar(.08 + fl * .34); flash.material.opacity = fl;
+  flashLight.position.copy(muzzle); flashLight.intensity = fl * 6;
+  smoke.forEach(s => {
+    const k = cl((f - .47 - s.userData.d) / .45);
+    s.position.set(muzzle.x + s.userData.dx * (.3 + k), muzzle.y + s.userData.dy + k * .08, muzzle.z);
+    s.scale.setScalar(.05 + k * .3);
+    s.material.opacity = k > 0 ? .55 * (1 - k) : 0;
+  });
+
+  // 靠近時把槍往畫面另一側推，留位置給真槍照片
+  const w = cv.clientWidth, h = cv.clientHeight, room = e * (1 - ease(seg(f, 0, .35)));
+  if (w >= h) camera.setViewOffset(w, h, w * .22 * room, 0, w, h);
+  else camera.setViewOffset(w, h, 0, h * .14 * room, w, h);
+  camera.position.copy(camPos); camera.lookAt(target);
+  renderer.render(scene, camera);
+
+  // 4. 部位標籤與真槍照片
+  const show = f > 0 ? null : Object.keys(PARTS).find(k => g >= PARTS[k][0] && g < PARTS[k][1]);
+  tags.forEach(t => {
+    const name = t.dataset.tag, on = name === show;
+    t.classList.toggle('on', on);
+    if (on){
+      const v = worldCenter(name).project(camera);
+      t.style.transform = `translate(${(v.x * .5 + .5) * cv.clientWidth}px, ${(-v.y * .5 + .5) * cv.clientHeight}px)`;
+    }
+  });
+  photos.forEach(ph => ph.classList.toggle('on', ph.dataset.photo === show));
+}
+
+function scrub(video, t){
+  if (!video.duration) return;
+  const target = cl(t) * (video.duration - .05);
+  if (Math.abs(video.currentTime - target) > 1 / 60) video.currentTime = target;
+}
+
+let req = false;
+function update(){
+  req = false;
+  const r = sec.getBoundingClientRect();
+  if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
+  const p = cl(-r.top / Math.max(1, sec.offsetHeight - innerHeight));
+
+  // 影片
+  scrub(v1, seg(p, ...S.v1)); scrub(v2, seg(p, ...S.v2));
+  const toGun = seg(p, ...S.toGun), toV2 = seg(p, ...S.toV2);
+  v1.style.opacity = String(1 - toGun);
+  v2.style.opacity = String(toV2);
+  cv.style.opacity = String(toGun * (1 - toV2));
+  note.style.opacity = String(toGun * (1 - toV2));
+  cap.style.opacity = String(Math.max(1 - toGun, toV2));
+
+  // 圖卡：第一段影片時升起第 17 段原文，第二段影片時升起第 19 段原文
+  const q1 = seg(p, 0, S.toGun[1]), q2 = seg(p, S.v2[0] - .02, 1);
+  card1.style.setProperty('--fb-y', `${85 - q1 * 180}vh`);
+  card1.style.setProperty('--fb-o', String(Math.min(1, q1 / .08, (1 - q1) / .08)));
+  card2.style.setProperty('--fb-y', `${85 - q2 * 180}vh`);
+  card2.style.setProperty('--fb-o', String(Math.min(1, q2 / .08, (1 - q2) / .08)));
+
+  if (ready && toGun > 0 && toV2 < 1) draw3d(p);
+}
+const ask = () => { if (!req){ req = true; requestAnimationFrame(update); } };
+addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+[v1, v2].forEach(v => v.addEventListener('loadedmetadata', ask));
+update();
 </script>
 </body>
 </html>
