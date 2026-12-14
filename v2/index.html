@@ -9,18 +9,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* v2 草稿：沿用舊站色彩變數。甲式＝深綠，乙式＝土褐 */
+/* 版型參照〈當美被演算法定義〉：白底黑字、滿版照片＋圖卡捲入 */
 :root {
-  --surface:#f6f3ec; --card:#fffdf8; --ink:#1d2126; --ink-2:#4f5054; --ink-3:#75767a;
-  --rule:#d9d3c4; --grid:rgba(120,105,75,.07);
+  --surface:#fff; --card:#fff; --ink:#000; --ink-2:#333; --ink-3:#6b6b6b;
+  --rule:#e2e2e2;
   --a:#2f6b4f; --a-dark:#22513b; --b:#9a5a2c; --b-dark:#7a4420; --hl:#b8431a; --old:#b3ac9c;
-  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;
   --serif:"Noto Serif TC",serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--surface);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:28px 28px;font-family:var(--body);font-size:17px;line-height:1.8}
+body{margin:0;color:var(--ink);background:#fff;font-family:var(--body);font-size:20px;line-height:1.85;letter-spacing:.02em;overflow-x:clip}
+.reading-progress{position:fixed;top:0;left:0;z-index:90;width:100%;height:5px;pointer-events:none}
+.reading-progress span{display:block;width:0;height:100%;background:#000}
 .n{font-family:var(--mono);font-weight:600}
 .tag{font:600 12px var(--mono);letter-spacing:.08em;color:var(--ink-3)}
 .todo{background:#fff3c4;border-bottom:1px dashed #b38b00;padding:0 3px}
@@ -55,6 +55,15 @@ body{margin:0;color:var(--ink);background:var(--surface);
   opacity:0;transition:opacity .5s;pointer-events:none}
 #night .msg.on{opacity:1}
 #night .msg small{display:block;font-size:14px;opacity:.75}
+#night .msg .n{font-family:var(--mono);font-size:1.25em}
+#night .reveal{position:absolute;left:0;right:0;top:9%;bottom:28%;display:flex;justify-content:center;align-items:center;gap:4vw;pointer-events:none}
+#night .rv{margin:0;height:100%;max-width:42vw;display:flex;flex-direction:column;align-items:center;opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+#night .rv img{height:calc(100% - 2.2em);width:auto;max-width:100%;object-fit:cover;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#night .rv figcaption{color:#f6f3ec;font-size:clamp(16px,2vw,20px);font-weight:700;margin-top:.5em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+#night .rv.l{transform:translateX(-60vw)} #night .rv.r{transform:translateX(60vw)}
+#night .reveal.on .rv{transform:none;opacity:1}
+#night .reveal.on .rv.r{transition-delay:.25s}
+@media (prefers-reduced-motion:reduce){#night .rv{transition:opacity .3s}}
 #night .ctrl{position:absolute;right:18px;bottom:16px;display:flex;gap:6px}
 #night .ctrl button{background:none;border:0;padding:10px;cursor:pointer;opacity:.6;transition:opacity .2s;line-height:0}
 #night .ctrl button:hover,#night .ctrl button:focus-visible{opacity:1}
@@ -62,10 +71,12 @@ body{margin:0;color:var(--ink);background:var(--surface);
 #night .ctrl svg{width:22px;height:22px;fill:#f6f3ec;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
 
 /* ---------- 內文 ---------- */
-main{max-width:720px;margin:0 auto;padding:0 20px 120px}
+main{max-width:680px;margin:0 auto;padding:0 24px 120px}
 section.ch{padding-top:90px}
 main{padding-top:40px}
-section.ch h2{font-size:26px;line-height:1.45;margin:6px 0 18px}
+section.ch h2{font-size:28px;line-height:1.45;margin:0 0 28px;font-weight:700}
+main p{margin:0 0 1.2em}
+p+p{margin-top:0}
 .card{margin:44px 0}
 .card h3{margin:0 0 8px;font-size:18px}
 .src{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.6}
@@ -88,20 +99,39 @@ p+p{margin-top:1em}
 
 .byline{font-size:13px;line-height:1.8;color:var(--ink-3);margin-top:100px;padding-top:16px;border-top:1px solid var(--rule)}
 figure{margin:36px 0}
-figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
-.chart .ct{font-weight:700;font-size:17px;margin-bottom:10px}
+figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;letter-spacing:.02em}
+.chart .ct{font-weight:700;font-size:18px;margin-bottom:10px}
+/* 滿版照片＋圖卡捲入 */
+.fb{position:relative;width:100vw;margin:56px calc(50% - 50vw) 64px;height:230svh;background:#060505}
+.fb-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060505}
+.fb-sticky::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.14),rgba(0,0,0,.54)),linear-gradient(90deg,rgba(0,0,0,.24),rgba(0,0,0,.06))}
+.fb-sticky>img{display:block;width:100%;height:100%;object-fit:cover}
+.fb-card{position:absolute;z-index:1;top:50%;width:min(560px,calc(100vw - 72px));margin:0;padding:.9em 1.05em;color:#fff;
+  background:rgba(8,6,6,.48);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 28px 60px rgba(0,0,0,.28);font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:2;
+  transform:translate3d(0,calc(-50% + var(--fb-y,85vh)),0);opacity:var(--fb-o,0);will-change:transform,opacity}
+.fb-card.right{right:clamp(28px,7vw,120px)} .fb-card.left{left:clamp(28px,7vw,120px)}
+.fb-card p{margin:0}
+.fb-cap{position:absolute;z-index:1;left:clamp(16px,3vw,40px);bottom:16px;margin:0;max-width:min(640px,80vw);color:rgba(255,255,255,.8);font-size:13px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@media (max-width:700px){
+  .fb{height:210svh}
+  .fb-card.right,.fb-card.left{left:7vw;right:7vw;width:auto;padding:18px 20px;font-size:1rem;line-height:1.8}
+  body{font-size:18px}
+}
 .photo img{display:block;width:100%;height:auto}
 .mark{position:relative}.mark svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:9}
 .anno{all:unset;cursor:pointer;color:var(--ink);border-bottom:1.5px dotted var(--b);padding-bottom:1px;white-space:nowrap}
 .anno svg{width:.8em;height:.8em;margin-left:2px;vertical-align:.05em;fill:none;stroke:var(--b);stroke-width:1.6;stroke-linecap:round;transition:transform .2s}
 .anno[aria-expanded=true] svg{transform:rotate(180deg)}
 .anno:focus-visible{outline:2px solid var(--b);outline-offset:2px}
-.anno-box{background:#ebe6da;font-size:15px;line-height:1.75;color:var(--ink-2);padding:14px 18px;margin:12px 0 4px}
+.anno-box{background:#f2f2f2;font-size:15px;line-height:1.75;color:var(--ink-2);padding:14px 18px;margin:12px 0 4px}
 .anno-box b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.bars .fill{transition:none}}
 </style>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"><span id="rp"></span></div>
 
 <!-- ===================== 序章（分鏡 0）：小徑 → 長草 → 長樹 → 上色 → 標題 ===================== -->
 <section id="intro" aria-label="序章">
@@ -125,6 +155,10 @@ figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
 <section id="night" aria-label="夜間山徑：黑暗中亮起五對眼睛">
   <div class="stage">
     <canvas id="nightCv" role="img" aria-label="第一人稱走在夜間山徑，林間陸續亮起五對反光的眼睛"></canvas>
+    <div class="reveal" id="nReveal" aria-hidden="true">
+      <figure class="rv l"><img src="img/photo/reveal-flying-squirrel.jpg" alt="飛鼠"><figcaption>飛鼠</figcaption></figure>
+      <figure class="rv r"><img src="img/photo/reveal-civet.jpg" alt="果子狸"><figcaption>果子狸</figcaption></figure>
+    </div>
     <p class="msg" id="nMsg" aria-live="polite"></p>
     <div class="ctrl">
       <button id="nPlay" aria-label="暫停"><svg viewBox="0 0 24 24"><path id="nPlayIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
@@ -144,26 +178,22 @@ figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
   <!-- 「安全不能妥協」：歷史、警政署、護弓保險、彈藥（分鏡 8–10） -->
   <section class="ch" id="ch2">
     <h2>「安全不能妥協」：制式獵槍重回，確保用槍更安全</h2>
-    <p>山的另一端，來自花蓮光復阿美族沙荖部落的Jiru拿起新的甲式獵槍，他將槍托放上肩膀，在一塊蔓草叢生的空地示範進口霰彈獵槍的射擊。面朝海岸山脈，他撥開保險鈕、槍管折半露出彈膛、塞入兩顆獨彈、折回槍管關保險、扣下板機——一聲轟響，緊靠槍柄的身軀因後座力一震，槍口隨即逸出灰色硝煙。</p>
-    <figure class="photo"><img src="img/photo/jiru-04118.jpg" alt="Jiru 舉槍射擊，槍口冒出硝煙" loading="lazy"><figcaption>圖／黃暐喬攝</figcaption></figure>
+    <section class="fb" data-fb aria-label="Jiru 舉槍射擊，槍口冒出硝煙">
+      <div class="fb-sticky">
+        <img src="img/photo/jiru-04118.jpg" alt="Jiru 舉槍射擊，槍口冒出硝煙" loading="lazy" style="object-position:60% center">
+        <div class="fb-card left" data-fb-card><p>山的另一端，來自花蓮光復阿美族沙荖部落的Jiru拿起新的甲式獵槍，他將槍托放上肩膀，在一塊蔓草叢生的空地示範進口霰彈獵槍的射擊。面朝海岸山脈，他撥開保險鈕、槍管折半露出彈膛、塞入兩顆獨彈、折回槍管關保險、扣下板機——一聲轟響，緊靠槍柄的身軀因後座力一震，槍口隨即逸出灰色硝煙。</p></div>
+        <p class="fb-cap">圖／黃暐喬攝</p>
+      </div>
+    </section>
     <p>Jiru手上的甲式獵槍，全台僅有47把，由國外軍工廠產製、檢驗，屬於新制後內政部許可購置的23款甲式獵槍之一。然而，制式獵槍並非第一次出現在台灣。獵槍的進入最早能追溯至荷蘭統治時期，直到日治時期政府沒收原民獵槍，又為避免缺乏狩獵工具造成民怨，首次以官方名義引入制式獵槍。</p>
-    <figure><div class="ph">圖表待放</div><figcaption>圖表製作/陳心容</figcaption></figure>
+    <figure class="photo"><img src="img/chart/timeline.jpg" alt="時間軸：原民自製獵槍過去地位模糊，新制重新確立合法定義" loading="lazy"><figcaption>圖表製作/陳心容</figcaption></figure>
     <p>1983 年因重大社會案件催生《槍砲彈藥刀械管制條例》，原民取得制式子彈受限，導致了火繩槍、自行改製的「前膛式獵槍」的出現，也就是須自行抓量火藥、從槍口與彈丸同時填入，高度仰賴獵人經驗。儘管1997 年《生活習慣特殊國民獵槍魚槍刀械管理辦法》公布，也只為就地合法前述槍枝，並無回到使用制式槍枝的時代。</p>
     <p>目前原民社會常見的，多半以俗稱「喜得釘」的工業用打釘槍改製，從槍管口塞入彈丸，再從槍管後方開口（後膛）塞入喜得釘的「準後膛槍」，安全性雖提升，仍不及使用制式子彈（火藥、彈頭與彈殼合為一體）、當代廣泛流通的後膛槍。博士論文以原住民狩獵為題、現任地球公民基金會議題部主任的呂翊齊指出，《槍炮條例》未制定前，原民狩獵僅受《狩獵法》規範較為寬鬆，「現在則是慢慢地又要自由，可是還是沒有比五、六〇年代自由。」</p>
-    <figure><div class="ph">圖表待放</div><figcaption>圖表製作/陳心容</figcaption></figure>
+    <figure class="photo"><img src="img/chart/gun-types.jpg" alt="表格：前膛槍、準後膛槍、後膛槍的彈藥裝填、安全風險與法律定位" loading="lazy"><figcaption>圖表製作/陳心容</figcaption></figure>
     <p>2013年發生的王光祿案促成第803號釋憲案，喚起政府對原民狩獵權的重視。相隔十餘年，自製獵槍新制希望進一步加強原民用槍安全，也是為了掌握實際槍枝數量。舊制時期獵槍雖然可申請槍證合法使用，但槍證數量和實際數量差異懸殊。在泰雅族部落長大、現為台灣狩獵研究會發起人的郭厚志以烏來為例，用以狩獵的槍枝登記比例不到十分之一。</p>
     <p>警政署保安組許可受訪表示，「如果今天這個槍是非法狀態——因為我們也都知道，有一些人他有槍，但他沒有去申請——這樣的情況，如果（原民）受到槍傷或是誤擊了，原住民會願意主動跟警察講嗎？」因此，警政署雖指出原住民獵槍經常發生走火意外，卻無法提供明確事故件數與傷亡人數。</p>
     <p>警政署最初希望以甲式獵槍全面淘汰乙式獵槍，但部落出現反彈聲浪，因此採甲、乙式並行，同時舊制申請的獵槍仍然合法的模式。新制之後族人手工組裝的獵槍若要申請槍證，需通過六次摔槍等技術檢測。許可強調，原先舊式自製獵槍沒有規格化生產，部分獵槍沒有護弓、保險，導致誤擊狀況時常發生。儘管乙式獵槍的六次摔槍程序引起族人不滿，他重申，「管理上我們可以方便原住民就方便原住民，但是只有安全，這個是不能妥協的。」</p>
-    <figure class="photo">
-      <div class="mark">
-        <img src="img/photo/jiru-03904.jpg" alt="獵槍的扳機護弓與保險鈕特寫" loading="lazy">
-        <svg viewBox="0 0 2000 1500" aria-hidden="true">
-          <ellipse cx="660" cy="340" rx="440" ry="430" stroke="#3fae5c"/>
-          <circle cx="950" cy="830" r="120" stroke="#e0362c"/>
-        </svg>
-      </div>
-      <figcaption>2025年3月15日共同發布《原住民漁民自製獵槍魚槍許可及管理辦法》所規定之乙式自製獵槍必須具備護弓、保險，以避免誤擊、走火等情況發。綠色圈起處為護弓，紅色圈起處為保險。圖/黃暐喬攝</figcaption>
-    </figure>
+    <figure class="photo"><img src="img/photo/guard-safety-marked.jpg" alt="獵槍扳機護弓（綠色圈起處）與保險鈕（紅色圈起處）" loading="lazy"><figcaption>2025年3月15日共同發布《原住民漁民自製獵槍魚槍許可及管理辦法》所規定之乙式自製獵槍必須具備護弓、保險，以避免誤擊、走火等情況發。綠色圈起處為護弓，紅色圈起處為保險。圖/黃暐喬攝</figcaption></figure>
     <p>儘管Jiru同時擁有甲式與乙式自製獵槍，並自認更支持以「科技改良傳統」，他自己卻從沒拿甲式獵槍去打獵過，只有教學使用，「如果說我用我這把甲式叫打鳥，打下去，比較小的都散了你怎麼吃。」他說，且傳統上獵物帶回部落先跟長輩分享，「那個散彈槍一打下去你子彈找不出來，老人家一咬牙齒就斷掉了。」</p>
     <figure class="photo"><img src="img/photo/jiru-03964.jpg" alt="喜得釘短釘與黃色、白色霰彈彈藥並排" loading="lazy"><figcaption>前方金屬為喜得釘短釘，用於乙式自製獵槍及舊式自製獵槍；後方黃色與白色較大的彈藥為甲式自製獵槍所使用霰彈彈藥，分為打出去單顆、九顆及數十顆。  圖/黃暐喬攝</figcaption></figure>
   </section>
@@ -198,12 +228,27 @@ figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
     <h2>新制後的平行時空：仍使用舊式獵槍的族人們</h2>
     <p>槍枝在大眾眼中或許只是狩獵工具，但對一些原住民來說，製槍的技藝是不同的狩獵習慣和生活經驗的結合。偉安身為國軍現役，便從軍規步槍得到修改退殼零件靈感：「我們部隊的槍都會有槍機頭，前面有一個退殼鉤，它的用意就是扣住<button class="anno" aria-expanded="false" aria-controls="anno1">底火<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>這邊。這個凸出來的地方是一個小鐵鉤，擊發後往後拉的時候，也會把它拉出來。」</p>
     <div class="anno-box" id="anno1" hidden><b>底火</b>負責引燃火藥以推動子彈射出的裝置</div>
-    <p>傳統喜得釘擊發後，必須另外拿通槍條把底火通出來，為省去繁瑣步驟，他自己研發出墊片卡槽的巧思——將1mm加厚到2mm的鐵片打洞、拿銼刀修磨出剛好的尺寸來卡住底火，太鬆就點快乾固定，讓退殼變得更迅速。</p>
-    <figure><div class="ph">照片待放</div><figcaption>獵人展示傳統狩獵所使用的彈藥，體積小巧，外觀呈金屬色澤，頂端帶有收束狀的紋路。圖／ 顏貝恩攝</figcaption></figure>
-    <p>Malivan的槍也具有同樣的巧思。他最引以為傲的，莫過於自創的槓動式滑套自動退殼系統，這套設計結合了美國溫徹斯特步槍結構，以及暑假回部落看見大家玩竹筒水槍的推拉動作，讓他靈機一動：「把手向前、滑套向後，剛好跟竹筒水槍很像，就可以把喜得釘彈殼退出來，不需要通槍條。」</p>
-    <figure class="photo"><img src="img/photo/mal-03673.jpg" alt="Malivan 自製獵槍的槓桿與槍機特寫" loading="lazy"><figcaption>圖／黃暐喬攝</figcaption></figure>
-    <p>這些心血與創意的結晶，在法規下卻不被重視。在舊制申請槍證時，部分縣市警方會直接在木製槍托上刻下槍號，談起這段經歷，Malivan表示：「我就跟議員講說，我們辛辛苦苦做的工藝品，你大筆一揮，就刻成這個樣子。」甚至有族人只是在槍托雕花，就被認定為違規改造而遭到沒收。</p>
-    <figure><div class="ph">照片待放</div><figcaption>木架上陳列著Malivan的自製獵槍，木製槍身刻有細緻的菱形紋路，展現部落傳統狩獵文化與工藝特色。 圖／ 顏貝恩攝</figcaption></figure>
+    <section class="fb" data-fb aria-label="手掌上的一顆喜得釘">
+      <div class="fb-sticky">
+        <img src="img/photo/nail-palm.jpg" alt="手掌上的一顆喜得釘" loading="lazy" style="object-position:center">
+        <div class="fb-card right" data-fb-card><p>傳統喜得釘擊發後，必須另外拿通槍條把底火通出來，為省去繁瑣步驟，他自己研發出墊片卡槽的巧思——將1mm加厚到2mm的鐵片打洞、拿銼刀修磨出剛好的尺寸來卡住底火，太鬆就點快乾固定，讓退殼變得更迅速。</p></div>
+        <p class="fb-cap">獵人展示傳統狩獵所使用的彈藥，體積小巧，外觀呈金屬色澤，頂端帶有收束狀的紋路。圖／ 顏貝恩攝</p>
+      </div>
+    </section>
+    <section class="fb" data-fb aria-label="Malivan 自製獵槍的槓桿與槍機特寫">
+      <div class="fb-sticky">
+        <img src="img/photo/mal-03673.jpg" alt="Malivan 自製獵槍的槓桿與槍機特寫" loading="lazy" style="object-position:center">
+        <div class="fb-card left" data-fb-card><p>Malivan的槍也具有同樣的巧思。他最引以為傲的，莫過於自創的槓動式滑套自動退殼系統，這套設計結合了美國溫徹斯特步槍結構，以及暑假回部落看見大家玩竹筒水槍的推拉動作，讓他靈機一動：「把手向前、滑套向後，剛好跟竹筒水槍很像，就可以把喜得釘彈殼退出來，不需要通槍條。」</p></div>
+        <p class="fb-cap">圖／黃暐喬攝</p>
+      </div>
+    </section>
+    <section class="fb" data-fb aria-label="木架上陳列的兩把自製獵槍">
+      <div class="fb-sticky">
+        <img src="img/photo/malivan-rack.jpg" alt="木架上陳列的兩把自製獵槍" loading="lazy" style="object-position:center">
+        <div class="fb-card right" data-fb-card><p>這些心血與創意的結晶，在法規下卻不被重視。在舊制申請槍證時，部分縣市警方會直接在木製槍托上刻下槍號，談起這段經歷，Malivan表示：「我就跟議員講說，我們辛辛苦苦做的工藝品，你大筆一揮，就刻成這個樣子。」甚至有族人只是在槍托雕花，就被認定為違規改造而遭到沒收。</p></div>
+        <p class="fb-cap">木架上陳列著Malivan的自製獵槍，木製槍身刻有細緻的菱形紋路，展現部落傳統狩獵文化與工藝特色。 圖／ 顏貝恩攝</p>
+      </div>
+    </section>
   </section>
 
   <!-- 被山神祝福的人（分鏡 13） -->
@@ -212,8 +257,13 @@ figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
     <p>然而，學會用槍和成為獵人是兩回事。屏東縣霧臺鄉大武村長麥庸正表示：「真正的獵人，並不只是懂得使用獵槍，更重要的是了解山林、熟悉土地、尊重動物生命，知道祖靈留下的禁忌與規範，也懂得上山前的預兆，以及狩獵過程中應有的倫理與道德。」</p>
     <p>獵人對於他而言，他擔心的不是傳統獵槍會不會被新的工具取代，而是當工具越來越進步，真正懂得山林、尊重生命、理解狩獵文化的獵人，卻越來越少。</p>
     <p>在部落裡，獵人是具有聲望的角色，不僅要有豐富的打獵經驗，也要有分享獵物的精神，具有一定的文化意涵，因此為避免外界誤會，不少人不會自稱為獵人，Malivan便是其中一例。「有些人自己打過一兩隻飛鼠，就覺得它就是獵人。」即便有不少打獵經驗，他仍然認為：「像我這樣不是住在部落的、在研究，那我也不會說我是獵人。」</p>
-    <p>原住民對獵人身分的敬重，體現在不同族語的說法裡。Malivan指出，卑南族語裡沒有「獵人」一詞，而是直接以「男子」或「男子氣概」稱呼；偉安也提到，排灣族語中的「獵人」，本意是指「被山神祝福的人」，並沒有可以直譯成中文的單詞；而在阿美族語中，獵物被稱為 tama&#x27;，原意是「山神與祖靈所賜予的禮物」。</p>
-    <figure><div class="ph">照片待放</div><figcaption>在偉安常去的獵場裡，飛鼠的眼睛在黑暗中，因為頭燈照射而發亮。   圖/顏貝恩攝</figcaption></figure>
+    <section class="fb" data-fb aria-label="夜間樹上的飛鼠，眼睛因頭燈照射發亮">
+      <div class="fb-sticky">
+        <img src="img/photo/flying-squirrel.jpg" alt="夜間樹上的飛鼠，眼睛因頭燈照射發亮" loading="lazy" style="object-position:50% 45%">
+        <div class="fb-card left" data-fb-card><p>原住民對獵人身分的敬重，體現在不同族語的說法裡。Malivan指出，卑南族語裡沒有「獵人」一詞，而是直接以「男子」或「男子氣概」稱呼；偉安也提到，排灣族語中的「獵人」，本意是指「被山神祝福的人」，並沒有可以直譯成中文的單詞；而在阿美族語中，獵物被稱為 tama&#x27;，原意是「山神與祖靈所賜予的禮物」。</p></div>
+        <p class="fb-cap">在偉安常去的獵場裡，飛鼠的眼睛在黑暗中，因為頭燈照射而發亮。   圖/顏貝恩攝</p>
+      </div>
+    </section>
     <p>打獵的意義，也不是出於興趣或自身溫飽，而是基於「分享」的精神，將獵到的動物供部落族人溫飽。Tahai表示在布農族裡，男人會將一生的智慧傾注於狩獵期間，他也觀察到，會狩獵、有經驗的人通常擁有更多布農族特徵，「就是會分享，然後很少講話、也不大會說謊，會尊敬自然，然後不會很驕傲。」Tahai說。</p>
     <p>擁有這樣的文化底蘊，卻因為複雜的行政程序，使原住民在實踐文化權時綁手綁腳。使Malivan感嘆，如果部落、原民會、警政署卡在溝通上的「三角習題」中，政策的實行和部落的運轉也會處於「平行時空」，使行政單位說一套，族人在部落做一套。</p>
   </section>
@@ -254,136 +304,125 @@ figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
   update();
 }
 
-/* ========== 夜間山徑動畫 ========== */
+/* ========== 夜間山徑動畫＋射擊 ========== */
 {
-  const FALLBACK = {   "canvas": {     "width": 1920,     "height": 1080   },   "durationSeconds": 10,   "fps": 30,   "background": "img/s01-night-bg.jpg",   "finalFrame": "img/s01-night-final.jpg",   "camera": {     "anchor": [       940,       420     ],     "scaleStart": 1.055,     "scalePerSecond": 0.023,     "swayPx": 12,     "bobPx": 3.4,     "walkHz": 0.76,     "rollRadians": 0.0045,     "rollPhase": -0.3   },   "eyeStyle": {     "outerColor": "#e3e097",     "coreColor": "#fffff2",     "glowBlurPx": 9,     "fadeInSeconds": 0.35,     "secondEyeRadiusMultiplier": 0.82   },   "eyes": [     {       "x": 520,       "y": 440,       "gap": 30,       "radius": 4.2,       "rotationRadians": 0.18,       "appearSeconds": 0.15,       "blinkSeconds": 3     },     {       "x": 1120,       "y": 310,       "gap": 25,       "radius": 3.5,       "rotationRadians": -0.12,       "appearSeconds": 0.35,       "blinkSeconds": 3.91     },     {       "x": 1430,       "y": 610,       "gap": 35,       "radius": 5,       "rotationRadians": 0.13,       "appearSeconds": 0.55,       "blinkSeconds": 4.82     },     {       "x": 750,       "y": 180,       "gap": 22,       "radius": 3,       "rotationRadians": -0.2,       "appearSeconds": 0.75,       "blinkSeconds": 5.73     },     {       "x": 1550,       "y": 245,       "gap": 29,       "radius": 3.8,       "rotationRadians": 0.28,       "appearSeconds": 0.95,       "blinkSeconds": 6.64     }   ] };
-  const sec = document.getElementById('night'), cv = document.getElementById('nightCv'), ctx = cv.getContext('2d');
+  const FALLBACK = {"canvas": {"width": 1920, "height": 1080}, "durationSeconds": 10, "fps": 30, "background": "img/s01-night-bg.jpg", "finalFrame": "img/s01-night-final.jpg", "camera": {"anchor": [940, 420], "scaleStart": 1.055, "scalePerSecond": 0.023, "swayPx": 12, "bobPx": 3.4, "walkHz": 0.76, "rollRadians": 0.0045, "rollPhase": -0.3}, "eyeStyle": {"outerColor": "#e3e097", "coreColor": "#fffff2", "glowBlurPx": 9, "fadeInSeconds": 0.35, "secondEyeRadiusMultiplier": 0.82}, "eyes": [{"x": 520, "y": 440, "gap": 30, "radius": 4.2, "rotationRadians": 0.18, "appearSeconds": 0.15, "blinkSeconds": 3}, {"x": 1120, "y": 310, "gap": 25, "radius": 3.5, "rotationRadians": -0.12, "appearSeconds": 0.35, "blinkSeconds": 3.91}, {"x": 1430, "y": 610, "gap": 35, "radius": 5, "rotationRadians": 0.13, "appearSeconds": 0.55, "blinkSeconds": 4.82}, {"x": 750, "y": 180, "gap": 22, "radius": 3, "rotationRadians": -0.2, "appearSeconds": 0.75, "blinkSeconds": 5.73}, {"x": 1550, "y": 245, "gap": 29, "radius": 3.8, "rotationRadians": 0.28, "appearSeconds": 0.95, "blinkSeconds": 6.64}]};
+  const SHOOT_SECONDS = 10;                       // 射擊時間
+  const cv = document.getElementById('nightCv'), ctx = cv.getContext('2d');
   const btnPlay = document.getElementById('nPlay'), icon = document.getElementById('nPlayIcon'), btnReplay = document.getElementById('nReplay');
+  const msg = document.getElementById('nMsg'), reveal = document.getElementById('nReveal');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', PLAY = 'M8 5v14l11-7z';
   let C, bg, finalImg, t = 0, playing = false, started = false, last = 0, W = 0, H = 0;
-  let M = new DOMMatrix(), aim = null, shot = null, flash = 0;   // shot = {i: 被射中的眼睛編號（-1 為沒射中）, at: 時間}
-  const msg = document.getElementById('nMsg');
-  const canShoot = () => C && !shot && t >= C.eyes[C.eyes.length-1].appearSeconds + C.eyeStyle.fadeInSeconds;
+  let M = new DOMMatrix(), aim = null, flash = 0;
+  let phase = 'wait', shootStart = 0, hits = new Map();   // phase：wait → shoot → done；hits：眼睛編號 → 射中時間
 
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
   const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+  const END = () => (C.durationSeconds * C.fps - 1) / C.fps;
+  const eyesReady = () => t >= C.eyes[C.eyes.length-1].appearSeconds + C.eyeStyle.fadeInSeconds;
 
   function resize(){
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
     draw();
   }
-
-  // 1920×1080 基準座標 → 容器：等比例縮放、填滿畫面，以鏡頭錨點為中心裁切
   function fit(){
     const bw = C.canvas.width, bh = C.canvas.height, s = Math.max(W/bw, H/bh);
-    const ax = C.camera.anchor[0];
-    let ox = W/2 - ax*s; ox = Math.min(0, Math.max(W - bw*s, ox));
-    const oy = (H - bh*s) / 2;
-    return {s, ox, oy};
+    let ox = W/2 - C.camera.anchor[0]*s; ox = Math.min(0, Math.max(W - bw*s, ox));
+    return {s, ox, oy: (H - bh*s) / 2};
   }
-
-  // 鏡頭：左右晃動、上下起伏、輕微旋轉、慢慢放大（背景與眼睛共用）
   function camera(time){
     const k = C.camera, ph = time * k.walkHz * Math.PI * 2;
-    return {
-      sx: k.swayPx * Math.sin(ph),
-      by: -k.bobPx * Math.cos(ph*2),
-      rot: -k.rollRadians * Math.sin(ph + k.rollPhase),
-      sc: k.scaleStart + k.scalePerSecond * time
-    };
+    return { sx: k.swayPx * Math.sin(ph), by: -k.bobPx * Math.cos(ph*2),
+             rot: -k.rollRadians * Math.sin(ph + k.rollPhase), sc: k.scaleStart + k.scalePerSecond * time };
   }
-
   function eye(x, y, r, open, alpha){
     const st = C.eyeStyle;
-    ctx.save();
-    ctx.translate(x, y); ctx.scale(1, Math.max(open, .06));
-    ctx.globalAlpha = alpha;
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, Math.max(open, .06)); ctx.globalAlpha = alpha;
     ctx.shadowColor = st.outerColor; ctx.shadowBlur = st.glowBlurPx;
     ctx.fillStyle = st.outerColor; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = st.coreColor; ctx.beginPath(); ctx.arc(0,0,r*.55,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = st.coreColor; ctx.beginPath(); ctx.arc(0,0,r*.55,0,Math.PI*2); ctx.fill();
     ctx.restore();
   }
 
   function draw(){
     if (!C || !W) return;
-    const f = fit();
+    const f = fit(), dpr = cv.width / W, now = performance.now();
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
-    const dpr = cv.width / W;
     ctx.setTransform(dpr*f.s,0,0,dpr*f.s,dpr*f.ox,dpr*f.oy);
-
-    const c = reduce.matches ? camera(END()) : camera(t), [ax, ay] = C.camera.anchor;
-    M = new DOMMatrix().translate(f.ox, f.oy).scale(f.s).translate(ax + c.sx, ay + c.by)
-      .rotate(c.rot * 180 / Math.PI).scale(c.sc).translate(-ax, -ay);
-    if (reduce.matches){ ctx.drawImage(finalImg, 0, 0); drawEyesOff(); overlay(dpr); return; }
-
-    ctx.translate(ax + c.sx, ay + c.by); ctx.rotate(c.rot); ctx.scale(c.sc, c.sc); ctx.translate(-ax, -ay);
-    ctx.drawImage(bg, 0, 0);
-
-    const st = C.eyeStyle;
-    C.eyes.forEach((e, i) => {
-      let a = clamp((t - e.appearSeconds) / st.fadeInSeconds);
-      if (shot && (shot.i === i || shot.i === -1)) a *= clamp(1 - (performance.now() - shot.at) / 400);   // 射擊後眼睛消失（沒射中則全部逃走）
-      if (a <= 0) return;
-      const open = clamp((Math.abs(t - e.blinkSeconds) - .03) / .13);   // 約 0.3 秒的眨眼
-      const dx = Math.cos(e.rotationRadians) * e.gap / 2, dy = Math.sin(e.rotationRadians) * e.gap / 2;
-      eye(e.x - dx, e.y - dy, e.radius, open, a);
-      eye(e.x + dx, e.y + dy, e.radius * st.secondEyeRadiusMultiplier, open, a);
-    });
-    overlay(dpr);
-  }
-
-  // 減少動態時用靜態末格；被射中的眼睛用背景蓋掉
-  function drawEyesOff(){
-    if (!shot) return;
-    const ids = shot.i === -1 ? C.eyes.map((_,i)=>i) : [shot.i];
-    ids.forEach(i => { const e = C.eyes[i]; ctx.drawImage(bg, e.x-40, e.y-30, 80, 60, e.x-40, e.y-30, 80, 60); });
-  }
-
-  // 螢幕座標的準星與槍口閃光
-  function overlay(dpr){
+    const c = camera(reduce.matches ? END() : t), [ax, ay] = C.camera.anchor;
+    M = new DOMMatrix().translate(f.ox, f.oy).scale(f.s).translate(ax + c.sx, ay + c.by).rotate(c.rot*180/Math.PI).scale(c.sc).translate(-ax, -ay);
+    if (reduce.matches){
+      ctx.drawImage(finalImg, 0, 0);
+      hits.forEach((_, i) => { const e = C.eyes[i]; ctx.drawImage(bg, e.x-40, e.y-30, 80, 60, e.x-40, e.y-30, 80, 60); });
+    } else {
+      ctx.translate(ax + c.sx, ay + c.by); ctx.rotate(c.rot); ctx.scale(c.sc, c.sc); ctx.translate(-ax, -ay);
+      ctx.drawImage(bg, 0, 0);
+      const st = C.eyeStyle;
+      C.eyes.forEach((e, i) => {
+        let a = clamp((t - e.appearSeconds) / st.fadeInSeconds);
+        if (hits.has(i)) a *= clamp(1 - (now - hits.get(i)) / 350);   // 射中的眼睛熄滅
+        if (a <= 0) return;
+        const open = clamp((Math.abs(t - e.blinkSeconds) - .03) / .13);
+        const dx = Math.cos(e.rotationRadians) * e.gap / 2, dy = Math.sin(e.rotationRadians) * e.gap / 2;
+        eye(e.x - dx, e.y - dy, e.radius, open, a);
+        eye(e.x + dx, e.y + dy, e.radius * st.secondEyeRadiusMultiplier, open, a);
+      });
+    }
+    // 螢幕座標：槍口閃光與準星
     ctx.setTransform(dpr,0,0,dpr,0,0);
     if (flash > 0){ ctx.fillStyle = `rgba(255,248,225,${flash})`; ctx.fillRect(0,0,W,H); }
-    if (aim && canShoot()){
+    if (aim && phase === 'shoot'){
       const {x, y} = aim;
-      ctx.strokeStyle = 'rgba(246,243,236,.9)'; ctx.lineWidth = 1.2;
-      ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 4;
+      ctx.strokeStyle = 'rgba(246,243,236,.9)'; ctx.lineWidth = 1.2; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 4;
       ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2);
-      for (const [a,b,c,d] of [[-26,0,-8,0],[8,0,26,0],[0,-26,0,-8],[0,8,0,26]]){ ctx.moveTo(x+a,y+b); ctx.lineTo(x+c,y+d); }
+      for (const [a,b,c2,d] of [[-26,0,-8,0],[8,0,26,0],[0,-26,0,-8],[0,8,0,26]]){ ctx.moveTo(x+a,y+b); ctx.lineTo(x+c2,y+d); }
       ctx.stroke(); ctx.shadowBlur = 0;
     }
   }
 
-  // 射擊：以目前鏡頭換算每對眼睛在螢幕上的位置
+  // ---- 射擊階段：眼睛全部出現後開始倒數
+  function startShooting(){
+    if (phase !== 'wait') return;
+    phase = 'shoot'; shootStart = performance.now();
+    cv.classList.toggle('aim', !!aim);
+    requestAnimationFrame(shootLoop);
+  }
+  function shootLoop(){
+    if (phase !== 'shoot') return;
+    const left = SHOOT_SECONDS - (performance.now() - shootStart) / 1000;
+    msg.innerHTML = `${SHOOT_SECONDS} 秒內，射擊發光的眼睛<small><span class="n">${Math.max(0, Math.ceil(left))}</span></small>`;
+    msg.classList.add('on');
+    flash = Math.max(0, flash - .07);
+    if (!playing) draw();
+    if (left <= 0 || hits.size === C.eyes.length) finish(); else requestAnimationFrame(shootLoop);
+  }
+  function finish(){
+    phase = 'done'; cv.classList.remove('aim');
+    msg.innerHTML = `你打中了 <span class="n">${hits.size}</span> 隻獵物。`;
+    setTimeout(() => { if (phase !== 'done') return; reveal.classList.add('on'); reveal.setAttribute('aria-hidden', 'false'); }, 900);
+    let k = 0; const tail = () => { flash = Math.max(0, flash - .07); if (!playing) draw(); if (k++ < 30) requestAnimationFrame(tail); }; tail();
+  }
   function shoot(px, py){
-    if (!canShoot()) return;
+    if (phase !== 'shoot') return;
+    flash = .8;
     let best = -1, bd = 1e9;
     C.eyes.forEach((e, i) => {
-      const q = M.transformPoint(new DOMPoint(e.x, e.y));
-      const d = Math.hypot(q.x - px, q.y - py);
+      if (hits.has(i)) return;
+      const q = M.transformPoint(new DOMPoint(e.x, e.y)), d = Math.hypot(q.x - px, q.y - py);
       if (d < bd){ bd = d; best = i; }
     });
-    const hit = bd < Math.max(36, 40 * M.a);
-    shot = {i: hit ? best : -1, at: performance.now()};
-    flash = .85; cv.classList.remove('aim');
-    msg.innerHTML = hit
-      ? '你射中了一隻＿＿。<small>（物種待受訪者確認）</small>'
-      : '沒射中。眼睛一閃，全都消失在林間。';
-    msg.classList.add('on');
-    setTimeout(() => msg.classList.remove('on'), 3200);
-    fx();
+    if (best >= 0 && bd < Math.max(36, 40 * M.a)) hits.set(best, performance.now());
   }
-  // 射擊後的短動畫（閃光、眼睛淡出），播放停止時也要跑
-  function fx(){
-    flash = Math.max(0, flash - .06); draw();
-    if (flash > 0 || (shot && performance.now() - shot.at < 450)) requestAnimationFrame(fx);
+  function reset(){
+    phase = 'wait'; hits = new Map(); flash = 0;
+    msg.classList.remove('on'); msg.innerHTML = '';
+    reveal.classList.remove('on'); reveal.setAttribute('aria-hidden', 'true');
   }
 
-  const END = () => (C.durationSeconds * C.fps - 1) / C.fps;   // 停在第 299 格
+  // ---- 播放控制
   function setPlaying(v){
     playing = v;
     icon.setAttribute('d', v ? PAUSE : PLAY);
@@ -393,51 +432,65 @@ figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
   function tick(now){
     if (!playing) return;
     t = Math.min(END(), t + (now - last) / 1000); last = now;
+    if (eyesReady()) startShooting();
     draw();
-    if (canShoot() && !msg.classList.contains('on')){ msg.innerHTML = '點擊發光的眼睛射擊'; msg.classList.add('on'); }
     if (t >= END()) setPlaying(false); else requestAnimationFrame(tick);
   }
-
   btnPlay.addEventListener('click', () => {
     if (reduce.matches) return;
-    if (t >= END()) t = 0;
+    if (t >= END()){ t = 0; reset(); }
     setPlaying(!playing);
   });
   btnReplay.addEventListener('click', () => {
-    shot = null; msg.classList.remove('on'); msg.innerHTML = '';
-    if (reduce.matches){ draw(); return; }
+    reset();
+    if (reduce.matches){ startShooting(); draw(); return; }
     t = 0; setPlaying(true);
   });
+
   const pos = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
-  cv.addEventListener('pointermove', e => {
-    aim = pos(e);
-    cv.classList.toggle('aim', canShoot());
-    if (!playing) draw();
-  });
+  cv.addEventListener('pointermove', e => { aim = pos(e); cv.classList.toggle('aim', phase === 'shoot'); if (!playing) draw(); });
   cv.addEventListener('pointerleave', () => { aim = null; if (!playing) draw(); });
   cv.addEventListener('click', e => { const q = pos(e); aim = q; shoot(q.x, q.y); });
-  // 鍵盤：Enter 射向最大的一對眼睛
   cv.tabIndex = 0;
-  cv.addEventListener('keydown', e => {
+  cv.addEventListener('keydown', e => {   // 鍵盤：Enter 射向下一對還沒射中的眼睛
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
-    const i = C.eyes.reduce((b, x, k, a) => x.radius > a[b].radius ? k : b, 0);
+    const i = C.eyes.findIndex((_, k) => !hits.has(k)); if (i < 0) return;
     const q = M.transformPoint(new DOMPoint(C.eyes[i].x, C.eyes[i].y)); shoot(q.x, q.y);
   });
 
   (async () => {
     try { C = await (await fetch('forest-animation-config.json')).json(); } catch { C = FALLBACK; }
     [bg, finalImg] = await Promise.all([load(C.background), load(C.finalFrame)]);
-    if (reduce.matches){ t = END(); setPlaying(false); msg.innerHTML = '點擊發光的眼睛射擊'; msg.classList.add('on'); }
-    else { icon.setAttribute('d', PLAY); btnPlay.setAttribute('aria-label', '播放'); }
+    icon.setAttribute('d', PLAY); btnPlay.setAttribute('aria-label', '播放');
+    if (reduce.matches) t = END();
     new ResizeObserver(resize).observe(cv);
-    // 進入畫面時自動播放一次
-    const io = new IntersectionObserver(es => es.forEach(en => {
-      if (en.isIntersecting && !started && !reduce.matches){ started = true; t = 0; setPlaying(true); }
-    }), {threshold: .6});
-    io.observe(cv);
-    reduce.addEventListener('change', () => { if (reduce.matches){ setPlaying(false); t = END(); } draw(); });
+    new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting || started) return;
+      started = true;
+      if (reduce.matches){ startShooting(); draw(); } else { t = 0; setPlaying(true); }
+    }), {threshold: .6}).observe(cv);
   })();
+}
+
+/* ========== 滿版照片：圖卡隨捲動進出、閱讀進度條 ========== */
+{
+  const fbs = [...document.querySelectorAll('[data-fb]')].map(sec => ({sec, card: sec.querySelector('[data-fb-card]')}));
+  const rp = document.getElementById('rp');
+  let req = false;
+  function update(){
+    req = false;
+    fbs.forEach(({sec, card}) => {
+      const r = sec.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, sec.offsetHeight - innerHeight)));
+      card.style.setProperty('--fb-y', `${85 - p * 180}vh`);
+      card.style.setProperty('--fb-o', String(Math.min(1, p / .08, (1 - p) / .08)));
+    });
+    const max = document.documentElement.scrollHeight - innerHeight;
+    rp.style.width = `${Math.min(100, scrollY / Math.max(1, max) * 100)}%`;
+  }
+  const ask = () => { if (!req){ req = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, {passive:true}); addEventListener('resize', ask); update();
 }
 
 /* ========== 註解（點擊展開） ========== */

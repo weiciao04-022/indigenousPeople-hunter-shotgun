@@ -8,9 +8,10 @@ bpy.ops.wm.open_mainfile(filepath=sys.argv[1])
 sc = bpy.context.scene
 MOVING = ["shell_upper_hull", "shell_upper_head", "shell_upper_rim",
           "shell_lower_hull", "shell_lower_head", "shell_lower_rim",
-          "monoblock", "forend", "barrel_upper", "barrel_lower", "top_rib"]
-FIXED = ["receiver", "stock", "top_tang", "fence_L", "fence_R", "top_lever",
-         "hinge_pin_L", "hinge_pin_R"]
+          "monoblock", "forend", "forend_iron", "barrel_upper", "barrel_lower", "top_rib"]
+FIXED = [n for n in ["receiver", "stock", "top_tang", "top_lever", "safety",
+                     "sideplate_L", "sideplate_R", "trigger_guard"]
+         if n in bpy.data.objects]
 
 
 def tree(name):
