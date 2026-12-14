@@ -108,7 +108,7 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
 .jia{position:relative;width:100vw;margin:56px calc(50% - 50vw) 64px;height:1000svh;background:#060505}
 .jia-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#060505}
 .jia-v,.jia-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.jia-3d,#jiaV2{opacity:0}
+.jia-3d,#jiaV2,#oldV2,#oldV3,#jiaCap2,#oldCap2,#oldCap3{opacity:0}
 .jia-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.45))}
 .jia-note{position:absolute;left:clamp(16px,3vw,40px);top:24px;margin:0;color:rgba(255,255,255,.6);font-size:13px;opacity:0}
 .jia-tags span{position:absolute;left:0;top:0;margin:-34px 0 0 10px;padding:4px 10px;font-size:15px;font-weight:700;color:#000;background:#fff;
@@ -120,7 +120,6 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
 .jia-photo.on{transform:translate(0,-50%);opacity:1}
 .jia-photo img{display:block;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .jia-photo figcaption{color:rgba(255,255,255,.85);font-size:13px;margin-top:8px}
-#jiaCap{transition:opacity .3s}
 @media (max-width:700px){
   .jia{height:900svh}
   .jia-photo{top:auto;bottom:6%;right:5vw;width:46vw;transform:translate(130%,0)}
@@ -239,7 +238,8 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
         <figure class="jia-photo" data-photo="trigger_guard"><img src="img/photo/jia-guard.jpg" alt="手指扣在甲式獵槍扳機前，扳機外圍是護弓" loading="lazy"><figcaption>護弓｜圖／黃暐喬攝</figcaption></figure>
         <div class="fb-card left" id="jiaCard1"><p>山的另一端，來自花蓮光復阿美族沙荖部落的Jiru拿起新的甲式獵槍，他將槍托放上肩膀，在一塊蔓草叢生的空地示範進口霰彈獵槍的射擊。面朝海岸山脈，他撥開保險鈕、槍管折半露出彈膛、塞入兩顆獨彈、折回槍管關保險、扣下板機——一聲轟響，緊靠槍柄的身軀因後座力一震，槍口隨即逸出灰色硝煙。</p></div>
         <div class="fb-card right" id="jiaCard2"><p>Jiru手上的甲式獵槍，全台僅有47把，由國外軍工廠產製、檢驗，屬於新制後內政部許可購置的23款甲式獵槍之一。然而，制式獵槍並非第一次出現在台灣。獵槍的進入最早能追溯至荷蘭統治時期，直到日治時期政府沒收原民獵槍，又為避免缺乏狩獵工具造成民怨，首次以官方名義引入制式獵槍。</p></div>
-        <p class="fb-cap" id="jiaCap">影片／黃暐喬攝</p>
+        <p class="fb-cap" id="jiaCap1">影片／黃暐喬攝</p>
+        <p class="fb-cap" id="jiaCap2">影片／黃暐喬攝</p>
       </div>
     </section>
     <figure class="tl" data-tl>
@@ -279,16 +279,35 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
     <h2>新制後的平行時空：仍使用舊式獵槍的族人們</h2>
     <p>槍枝在大眾眼中或許只是狩獵工具，但對一些原住民來說，製槍的技藝是不同的狩獵習慣和生活經驗的結合。偉安身為國軍現役，便從軍規步槍得到修改退殼零件靈感：「我們部隊的槍都會有槍機頭，前面有一個退殼鉤，它的用意就是扣住<button class="anno" aria-expanded="false" aria-controls="anno1">底火<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>這邊。這個凸出來的地方是一個小鐵鉤，擊發後往後拉的時候，也會把它拉出來。」</p>
     <div class="anno-box" id="anno1" hidden><b>底火</b>負責引燃火藥以推動子彈射出的裝置</div>
-    <section class="fb" data-fb style="--n:3" aria-label="手掌上的一顆喜得釘；Malivan 自製獵槍的槓桿與槍機特寫；木架上陳列的兩把自製獵槍">
+    <!-- 舊式獵槍：Malivan 開槍影片 → 3D 模型（裝彈丸、喜得釘）→ 模擬射擊 → 通槍條影片 → 槓桿退殼影片 -->
+    <section class="jia" id="old" aria-label="舊式自製獵槍：Malivan 示範影片與 3D 模型">
+      <div class="jia-stage">
+        <video class="jia-v" id="oldV1" src="video/old-fire.mp4" poster="video/old-fire-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <canvas class="jia-3d" id="old3d" role="img" aria-label="舊式自製獵槍 3D 模型：從槍口塞入彈丸、打開後膛放入喜得釘，鏡頭逐漸靠近刻紋槍托"></canvas>
+        <video class="jia-v" id="oldV2" src="video/old-rod.mp4" poster="video/old-rod-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <video class="jia-v" id="oldV3" src="video/old-lever.mp4" poster="video/old-lever-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="jia-shade" aria-hidden="true"></div>
+        <p class="jia-note" id="oldNote">舊式自製獵槍 3D 模型｜依照片推估外觀，僅供示意</p>
+        <div class="jia-tags" aria-hidden="true">
+          <span data-tag="muzzle">槍口：塞入彈丸</span>
+          <span data-tag="breech">後膛</span>
+          <span data-tag="nail">喜得釘</span>
+          <span data-tag="nameplate">刻紋槍托與名牌</span>
+        </div>
+        <figure class="jia-photo" data-photo="breech"><img src="img/photo/old-breech.jpg" alt="Malivan 自製獵槍的後膛與扳機" loading="lazy"><figcaption>後膛｜圖／黃暐喬攝</figcaption></figure>
+        <figure class="jia-photo" data-photo="nail"><img src="img/photo/nail-palm.jpg" alt="手掌上的一顆喜得釘" loading="lazy"><figcaption>喜得釘｜圖／顏貝恩攝</figcaption></figure>
+        <figure class="jia-photo" data-photo="nameplate"><img src="img/photo/old-nameplate.jpg" alt="鏤空槍托中央刻著 Malivan 的木製名牌" loading="lazy"><figcaption>刻紋槍托與名牌｜圖／黃暐喬攝</figcaption></figure>
+        <div class="fb-card right" id="oldCard1"><p>傳統喜得釘擊發後，必須另外拿通槍條把底火通出來，為省去繁瑣步驟，他自己研發出墊片卡槽的巧思——將1mm加厚到2mm的鐵片打洞、拿銼刀修磨出剛好的尺寸來卡住底火，太鬆就點快乾固定，讓退殼變得更迅速。</p></div>
+        <div class="fb-card left" id="oldCard2"><p>Malivan的槍也具有同樣的巧思。他最引以為傲的，莫過於自創的槓動式滑套自動退殼系統，這套設計結合了美國溫徹斯特步槍結構，以及暑假回部落看見大家玩竹筒水槍的推拉動作，讓他靈機一動：「把手向前、滑套向後，剛好跟竹筒水槍很像，就可以把喜得釘彈殼退出來，不需要通槍條。」</p></div>
+        <p class="fb-cap" id="oldCap1">影片／黃暐喬攝</p>
+        <p class="fb-cap" id="oldCap2">影片／黃暐喬攝</p>
+        <p class="fb-cap" id="oldCap3">影片／黃暐喬攝</p>
+      </div>
+    </section>
+    <section class="fb" data-fb style="--n:1" aria-label="木架上陳列的兩把自製獵槍">
       <div class="fb-sticky">
-        <img data-fb-img src="img/photo/nail-palm.jpg" alt="手掌上的一顆喜得釘" loading="lazy" style="object-position:center">
-        <img data-fb-img src="img/photo/mal-03673.jpg" alt="Malivan 自製獵槍的槓桿與槍機特寫" loading="lazy" style="object-position:center">
         <img data-fb-img src="img/photo/malivan-rack.jpg" alt="木架上陳列的兩把自製獵槍" loading="lazy" style="object-position:center">
-        <div class="fb-card right" data-fb-card><p>傳統喜得釘擊發後，必須另外拿通槍條把底火通出來，為省去繁瑣步驟，他自己研發出墊片卡槽的巧思——將1mm加厚到2mm的鐵片打洞、拿銼刀修磨出剛好的尺寸來卡住底火，太鬆就點快乾固定，讓退殼變得更迅速。</p></div>
-        <div class="fb-card left" data-fb-card><p>Malivan的槍也具有同樣的巧思。他最引以為傲的，莫過於自創的槓動式滑套自動退殼系統，這套設計結合了美國溫徹斯特步槍結構，以及暑假回部落看見大家玩竹筒水槍的推拉動作，讓他靈機一動：「把手向前、滑套向後，剛好跟竹筒水槍很像，就可以把喜得釘彈殼退出來，不需要通槍條。」</p></div>
         <div class="fb-card right" data-fb-card><p>這些心血與創意的結晶，在法規下卻不被重視。在舊制申請槍證時，部分縣市警方會直接在木製槍托上刻下槍號，談起這段經歷，Malivan表示：「我就跟議員講說，我們辛辛苦苦做的工藝品，你大筆一揮，就刻成這個樣子。」甚至有族人只是在槍托雕花，就被認定為違規改造而遭到沒收。</p></div>
-        <p class="fb-cap" data-fb-cap>獵人展示傳統狩獵所使用的彈藥，體積小巧，外觀呈金屬色澤，頂端帶有收束狀的紋路。圖／ 顏貝恩攝</p>
-        <p class="fb-cap" data-fb-cap>圖／黃暐喬攝</p>
         <p class="fb-cap" data-fb-cap>木架上陳列著Malivan的自製獵槍，木製槍身刻有細緻的菱形紋路，展現部落傳統狩獵文化與工藝特色。 圖／ 顏貝恩攝</p>
       </div>
     </section>
@@ -573,177 +592,62 @@ document.querySelectorAll('.anno').forEach(b => b.addEventListener('click', () =
 </script>
 
 <script type="module">
-/* ========== 甲式獵槍段落 ========== */
+/* ========== 兩個獵槍段落（共用 js/gunscroll.js） ========== */
 import * as THREE from 'three';
 import { GLTFLoader } from './js/lib/GLTFLoader.js';
+import { RoomEnvironment } from './js/lib/RoomEnvironment.js';
+import { setupGunSection } from './js/gunscroll.js';
+import { buildOldGun } from './js/oldgun.js';
+const $ = id => document.getElementById(id);
+const center = o => new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
 
-const sec = document.getElementById('jia');
-const v1 = document.getElementById('jiaV1'), v2 = document.getElementById('jiaV2'), cv = document.getElementById('jia3d');
-const card1 = document.getElementById('jiaCard1'), card2 = document.getElementById('jiaCard2'), cap = document.getElementById('jiaCap'), note = document.getElementById('jiaNote');
-const tags = [...document.querySelectorAll('[data-tag]')], photos = [...document.querySelectorAll('[data-photo]')];
-const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const seg = (p, a, b) => cl((p - a) / (b - a));
-const ease = x => x < .5 ? 2*x*x : 1 - (-2*x + 2) ** 2 / 2;
-const lerp = (a, b, t) => a + (b - a) * t;
-
-// 捲動區間（整段 0→1）
-const S = { v1: [0, .18], toGun: [.18, .22], gun: [.22, .68], fire: [.68, .78], toV2: [.78, .82], v2: [.82, 1] };
-// 3D 段落內（0→1）：何時亮起哪個部位
-const PARTS = { monoblock: [.30, .52], safety: [.58, .76], trigger_guard: [.80, 1] };
-
-/* ---- three.js ---- */
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-renderer.setClearColor(0x060505, 1);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(30, 1, .01, 20);
-scene.add(new THREE.HemisphereLight(0xfff4e6, 0x2a2420, 1.3));
-const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(1.5, 2, 2.5); scene.add(key);
-const rim = new THREE.DirectionalLight(0xbcd0ff, 1.4); rim.position.set(-2, 1, -2); scene.add(rim);
-
-const pivot = new THREE.Group(); scene.add(pivot);
-let mixer, clip, nodes = {}, muzzle = new THREE.Vector3(), ready = false;
-
-// 槍口火光與煙（只做外觀示意）
-function blobTexture(inner, outer){
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: blobTexture('rgba(255,240,190,1)', 'rgba(255,140,40,0)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-const flashLight = new THREE.PointLight(0xffb060, 0, 1.5);
-const smokeMat = blobTexture('rgba(200,200,200,.55)', 'rgba(200,200,200,0)');
-const smoke = Array.from({ length: 10 }, (_, i) => {
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeMat, transparent: true, depthWrite: false, opacity: 0 }));
-  s.userData = { dx: .04 + i * .05, dy: (i % 3) * .02, d: i * .025 }; return s;
-});
-scene.add(flash, flashLight, ...smoke);
-
-new GLTFLoader().load('models/gun_a.gltf.json', gltf => {
-  const root = gltf.scene;
-  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3());
-  root.position.sub(c);
-  pivot.add(root);
-  root.traverse(o => { if (o.name) nodes[o.name] = o; });
-  clip = gltf.animations[0];
-  mixer = new THREE.AnimationMixer(root);
-  const act = mixer.clipAction(clip); act.setLoop(THREE.LoopOnce); act.clampWhenFinished = true; act.play();
-  ready = true; resize(); update();
+// 甲式：影片 → 3D（裝彈旋轉）→ 射擊 → 影片
+setupGunSection({
+  sec: $('jia'), canvas: $('jia3d'),
+  gun: [.22, .68], fire: [.68, .78],
+  parts: { monoblock: [.30, .52], safety: [.58, .76], trigger_guard: [.80, 1] },
+  videos: [{ el: $('jiaV1'), range: [0, .18] }, { el: $('jiaV2'), range: [.82, 1] }],
+  layers: [[$('jiaV1'), 0, 0, .18, .22], [$('jia3d'), .18, .22, .78, .82], [$('jiaNote'), .18, .22, .78, .82],
+           [$('jiaV2'), .78, .82, 2, 2], [$('jiaCap1'), 0, 0, .18, .22], [$('jiaCap2'), .78, .82, 2, 2]],
+  cards: [[$('jiaCard1'), 0, .22], [$('jiaCard2'), .80, 1]],
+  load: () => new Promise(res => new GLTFLoader().load('models/gun_a.gltf.json', gltf => {
+    const root = gltf.scene, nodes = {};
+    root.traverse(o => { if (o.name) nodes[o.name] = o; });
+    const clip = gltf.animations[0], mixer = new THREE.AnimationMixer(root);
+    const act = mixer.clipAction(clip); act.setLoop(THREE.LoopOnce); act.clampWhenFinished = true; act.play();
+    const seg = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+    res({
+      root, focus: nodes.receiver,
+      animate: g => mixer.setTime(clip.duration * seg(g, .12, .62)),
+      partPos: n => center(nodes[n]),
+      muzzle: () => { const b = new THREE.Box3().setFromObject(nodes.choke_upper); return new THREE.Vector3(b.max.x + .01, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2); }
+    });
+  }))
 });
 
-const worldCenter = name => {
-  const o = nodes[name]; if (!o) return new THREE.Vector3();
-  return new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
-};
-
-function resize(){
-  const w = cv.clientWidth, h = cv.clientHeight;
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.fov = w < h ? 46 : 30;           // 手機直式畫面放寬視角
-  camera.updateProjectionMatrix();
-}
-new ResizeObserver(() => { resize(); update(); }).observe(cv);
-
-/* ---- 每次捲動更新 ---- */
-function draw3d(p){
-  const g = seg(p, ...S.gun), f = seg(p, ...S.fire);
-  // 1. 裝彈動畫跟著捲動走
-  mixer.setTime(clip.duration * seg(g, .12, .62));
-  pivot.updateMatrixWorld(true);
-
-  // 2. 鏡頭：繞槍 360 度，半徑越來越小，焦點從整把槍移到機匣與護弓
-  const guard = worldCenter('trigger_guard'), receiver = worldCenter('receiver');
-  const focus = new THREE.Vector3().lerpVectors(receiver, guard, .5);
-  const e = ease(g);
-  const r = lerp(1.65, .32, e);
-  const th = -Math.PI / 2 + e * Math.PI * 2;                 // 從槍的側面開始，轉一圈回到側面
-  const target = new THREE.Vector3().lerpVectors(new THREE.Vector3(0, 0, 0), focus, e);
-  const camPos = new THREE.Vector3(target.x + Math.cos(th) * r, target.y + lerp(.32, .07, e), target.z + Math.sin(th) * r * -1);
-
-  // 3. 模擬射擊：鏡頭拉回看整把槍，扣扳機後槍身後座、槍口閃光冒煙
-  if (f > 0){
-    const back = ease(seg(f, 0, .35));
-    const portrait = cv.clientWidth < cv.clientHeight;
-    const wide = new THREE.Vector3(.02, .2, portrait ? 2.8 : 1.95), wideT = new THREE.Vector3(.04, 0, 0);
-    camPos.lerp(wide, back); target.lerp(wideT, back);
+// 舊式：開槍影片 → 3D（塞彈丸、裝喜得釘）→ 射擊 → 通槍條影片 → 槓桿退殼影片
+setupGunSection({
+  sec: $('old'), canvas: $('old3d'),
+  gun: [.18, .60], fire: [.60, .68], r1: .42, exposure: .85, hemi: .9,
+  environment: r => new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture, envIntensity: .25,
+  parts: { muzzle: [.12, .30], breech: [.34, .52], nail: [.52, .74], nameplate: [.80, 1] },
+  videos: [{ el: $('oldV1'), range: [0, .14] }, { el: $('oldV2'), range: [.71, .85] }, { el: $('oldV3'), range: [.88, 1] }],
+  layers: [[$('oldV1'), 0, 0, .14, .18], [$('old3d'), .14, .18, .68, .71], [$('oldNote'), .14, .18, .68, .71],
+           [$('oldV2'), .68, .71, .85, .88], [$('oldV3'), .85, .88, 2, 2],
+           [$('oldCap1'), 0, 0, .14, .18], [$('oldCap2'), .68, .71, .85, .88], [$('oldCap3'), .85, .88, 2, 2]],
+  cards: [[$('oldCard1'), .69, .87], [$('oldCard2'), .86, 1]],
+  load: () => {
+    const { gun, nodes, setLoad } = buildOldGun();
+    const seg = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+    const wp = o => o.getWorldPosition(new THREE.Vector3());
+    return {
+      root: gun, focus: nodes.nameplate,
+      animate: g => setLoad(seg(g, .12, .78)),
+      partPos: n => n === 'muzzle' ? wp(nodes.muzzle) : n === 'nail' || n === 'breech' ? wp(nodes.breech) : center(nodes.nameplate),
+      muzzle: () => wp(nodes.muzzle)
+    };
   }
-  const shot = seg(f, .45, .5), after = seg(f, .5, 1);
-  const kick = shot >= 1 ? Math.exp(-after * 9) : shot;
-  pivot.position.set(-.035 * kick, 0, 0);
-  pivot.rotation.z = .07 * kick;
-  pivot.updateMatrixWorld(true);
-  const ch = nodes.choke_upper ? new THREE.Box3().setFromObject(nodes.choke_upper) : null;
-  if (ch) muzzle.set(ch.max.x + .01, (ch.min.y + ch.max.y) / 2, (ch.min.z + ch.max.z) / 2);
-  const fl = f > .45 ? Math.max(0, 1 - (f - .45) / .08) : 0;
-  flash.position.copy(muzzle); flash.scale.setScalar(.08 + fl * .34); flash.material.opacity = fl;
-  flashLight.position.copy(muzzle); flashLight.intensity = fl * 6;
-  smoke.forEach(s => {
-    const k = cl((f - .47 - s.userData.d) / .45);
-    s.position.set(muzzle.x + s.userData.dx * (.3 + k), muzzle.y + s.userData.dy + k * .08, muzzle.z);
-    s.scale.setScalar(.05 + k * .3);
-    s.material.opacity = k > 0 ? .55 * (1 - k) : 0;
-  });
-
-  // 靠近時把槍往畫面另一側推，留位置給真槍照片
-  const w = cv.clientWidth, h = cv.clientHeight, room = e * (1 - ease(seg(f, 0, .35)));
-  if (w >= h) camera.setViewOffset(w, h, w * .22 * room, 0, w, h);
-  else camera.setViewOffset(w, h, 0, h * .14 * room, w, h);
-  camera.position.copy(camPos); camera.lookAt(target);
-  renderer.render(scene, camera);
-
-  // 4. 部位標籤與真槍照片
-  const show = f > 0 ? null : Object.keys(PARTS).find(k => g >= PARTS[k][0] && g < PARTS[k][1]);
-  tags.forEach(t => {
-    const name = t.dataset.tag, on = name === show;
-    t.classList.toggle('on', on);
-    if (on){
-      const v = worldCenter(name).project(camera);
-      t.style.transform = `translate(${(v.x * .5 + .5) * cv.clientWidth}px, ${(-v.y * .5 + .5) * cv.clientHeight}px)`;
-    }
-  });
-  photos.forEach(ph => ph.classList.toggle('on', ph.dataset.photo === show));
-}
-
-function scrub(video, t){
-  if (!video.duration) return;
-  const target = cl(t) * (video.duration - .05);
-  if (Math.abs(video.currentTime - target) > 1 / 60) video.currentTime = target;
-}
-
-let req = false;
-function update(){
-  req = false;
-  const r = sec.getBoundingClientRect();
-  if (r.bottom < -innerHeight || r.top > innerHeight * 2) return;
-  const p = cl(-r.top / Math.max(1, sec.offsetHeight - innerHeight));
-
-  // 影片
-  scrub(v1, seg(p, ...S.v1)); scrub(v2, seg(p, ...S.v2));
-  const toGun = seg(p, ...S.toGun), toV2 = seg(p, ...S.toV2);
-  v1.style.opacity = String(1 - toGun);
-  v2.style.opacity = String(toV2);
-  cv.style.opacity = String(toGun * (1 - toV2));
-  note.style.opacity = String(toGun * (1 - toV2));
-  cap.style.opacity = String(Math.max(1 - toGun, toV2));
-
-  // 圖卡：第一段影片時升起第 17 段原文，第二段影片時升起第 19 段原文
-  const q1 = seg(p, 0, S.toGun[1]), q2 = seg(p, S.v2[0] - .02, 1);
-  card1.style.setProperty('--fb-y', `${85 - q1 * 180}vh`);
-  card1.style.setProperty('--fb-o', String(Math.min(1, q1 / .08, (1 - q1) / .08)));
-  card2.style.setProperty('--fb-y', `${85 - q2 * 180}vh`);
-  card2.style.setProperty('--fb-o', String(Math.min(1, q2 / .08, (1 - q2) / .08)));
-
-  if (ready && toGun > 0 && toV2 < 1) draw3d(p);
-}
-const ask = () => { if (!req){ req = true; requestAnimationFrame(update); } };
-addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
-[v1, v2].forEach(v => v.addEventListener('loadedmetadata', ask));
-update();
+});
 </script>
 </body>
 </html>
