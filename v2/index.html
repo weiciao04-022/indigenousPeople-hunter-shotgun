@@ -49,6 +49,12 @@ body{margin:0;color:var(--ink);background:var(--surface);
 #night{height:220vh;position:relative;background:#1d1f1c}
 #night .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #night canvas{display:block;width:100%;height:100%}
+#night canvas.aim{cursor:none}
+#night .msg{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:min(560px,88%);text-align:center;
+  color:#f6f3ec;font-size:clamp(16px,2.2vw,21px);line-height:1.7;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);
+  opacity:0;transition:opacity .5s;pointer-events:none}
+#night .msg.on{opacity:1}
+#night .msg small{display:block;font-size:14px;opacity:.75}
 #night .ctrl{position:absolute;right:18px;bottom:16px;display:flex;gap:6px}
 #night .ctrl button{background:none;border:0;padding:10px;cursor:pointer;opacity:.6;transition:opacity .2s;line-height:0}
 #night .ctrl button:hover,#night .ctrl button:focus-visible{opacity:1}
@@ -113,6 +119,7 @@ p+p{margin-top:1em}
 <section id="night" aria-label="夜間山徑：黑暗中亮起五對眼睛">
   <div class="stage">
     <canvas id="nightCv" role="img" aria-label="第一人稱走在夜間山徑，林間陸續亮起五對反光的眼睛"></canvas>
+    <p class="msg" id="nMsg" aria-live="polite"></p>
     <div class="ctrl">
       <button id="nPlay" aria-label="暫停"><svg viewBox="0 0 24 24"><path id="nPlayIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
       <button id="nReplay" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
@@ -243,6 +250,9 @@ p+p{margin-top:1em}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', PLAY = 'M8 5v14l11-7z';
   let C, bg, finalImg, t = 0, playing = false, started = false, last = 0, W = 0, H = 0;
+  let M = new DOMMatrix(), aim = null, shot = null, flash = 0;   // shot = {i: 被射中的眼睛編號（-1 為沒射中）, at: 時間}
+  const msg = document.getElementById('nMsg');
+  const canShoot = () => C && !shot && t >= C.eyes[C.eyes.length-1].appearSeconds + C.eyeStyle.fadeInSeconds;
 
   const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
   const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
@@ -294,21 +304,73 @@ p+p{margin-top:1em}
     const dpr = cv.width / W;
     ctx.setTransform(dpr*f.s,0,0,dpr*f.s,dpr*f.ox,dpr*f.oy);
 
-    if (reduce.matches){ ctx.drawImage(finalImg, 0, 0); return; }
+    const c = reduce.matches ? camera(END()) : camera(t), [ax, ay] = C.camera.anchor;
+    M = new DOMMatrix().translate(f.ox, f.oy).scale(f.s).translate(ax + c.sx, ay + c.by)
+      .rotate(c.rot * 180 / Math.PI).scale(c.sc).translate(-ax, -ay);
+    if (reduce.matches){ ctx.drawImage(finalImg, 0, 0); drawEyesOff(); overlay(dpr); return; }
 
-    const c = camera(t), [ax, ay] = C.camera.anchor;
     ctx.translate(ax + c.sx, ay + c.by); ctx.rotate(c.rot); ctx.scale(c.sc, c.sc); ctx.translate(-ax, -ay);
     ctx.drawImage(bg, 0, 0);
 
     const st = C.eyeStyle;
-    for (const e of C.eyes){
-      const a = clamp((t - e.appearSeconds) / st.fadeInSeconds);
-      if (a <= 0) continue;
+    C.eyes.forEach((e, i) => {
+      let a = clamp((t - e.appearSeconds) / st.fadeInSeconds);
+      if (shot && (shot.i === i || shot.i === -1)) a *= clamp(1 - (performance.now() - shot.at) / 400);   // 射擊後眼睛消失（沒射中則全部逃走）
+      if (a <= 0) return;
       const open = clamp((Math.abs(t - e.blinkSeconds) - .03) / .13);   // 約 0.3 秒的眨眼
       const dx = Math.cos(e.rotationRadians) * e.gap / 2, dy = Math.sin(e.rotationRadians) * e.gap / 2;
       eye(e.x - dx, e.y - dy, e.radius, open, a);
       eye(e.x + dx, e.y + dy, e.radius * st.secondEyeRadiusMultiplier, open, a);
+    });
+    overlay(dpr);
+  }
+
+  // 減少動態時用靜態末格；被射中的眼睛用背景蓋掉
+  function drawEyesOff(){
+    if (!shot) return;
+    const ids = shot.i === -1 ? C.eyes.map((_,i)=>i) : [shot.i];
+    ids.forEach(i => { const e = C.eyes[i]; ctx.drawImage(bg, e.x-40, e.y-30, 80, 60, e.x-40, e.y-30, 80, 60); });
+  }
+
+  // 螢幕座標的準星與槍口閃光
+  function overlay(dpr){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if (flash > 0){ ctx.fillStyle = `rgba(255,248,225,${flash})`; ctx.fillRect(0,0,W,H); }
+    if (aim && canShoot()){
+      const {x, y} = aim;
+      ctx.strokeStyle = 'rgba(246,243,236,.9)'; ctx.lineWidth = 1.2;
+      ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 4;
+      ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2);
+      for (const [a,b,c,d] of [[-26,0,-8,0],[8,0,26,0],[0,-26,0,-8],[0,8,0,26]]){ ctx.moveTo(x+a,y+b); ctx.lineTo(x+c,y+d); }
+      ctx.stroke(); ctx.shadowBlur = 0;
     }
+  }
+
+  // 射擊：以目前鏡頭換算每對眼睛在螢幕上的位置
+  function shoot(px, py){
+    if (!canShoot()) return;
+    let best = -1, bd = 1e9;
+    C.eyes.forEach((e, i) => {
+      const q = M.transformPoint(new DOMPoint(e.x, e.y));
+      const d = Math.hypot(q.x - px, q.y - py);
+      if (d < bd){ bd = d; best = i; }
+    });
+    const hit = bd < Math.max(36, 40 * M.a);
+    shot = {i: hit ? best : -1, at: performance.now()};
+    flash = .85; cv.classList.remove('aim');
+    msg.innerHTML = hit
+      ? '你射中了一隻＿＿。<small>（物種待受訪者確認）</small>'
+      : '沒射中。眼睛一閃，全都消失在林間。';
+    msg.classList.add('on');
+    setTimeout(() => {
+      msg.innerHTML = '你手上這把，是甲式自製獵槍。<br>但全台灣拿到甲式的，只有 47 把。<small>（分鏡 4｜正式文字待暐喬撰寫）</small>';
+    }, 2600);
+    fx();
+  }
+  // 射擊後的短動畫（閃光、眼睛淡出），播放停止時也要跑
+  function fx(){
+    flash = Math.max(0, flash - .06); draw();
+    if (flash > 0 || (shot && performance.now() - shot.at < 450)) requestAnimationFrame(fx);
   }
 
   const END = () => (C.durationSeconds * C.fps - 1) / C.fps;   // 停在第 299 格
@@ -322,6 +384,7 @@ p+p{margin-top:1em}
     if (!playing) return;
     t = Math.min(END(), t + (now - last) / 1000); last = now;
     draw();
+    if (canShoot() && !msg.classList.contains('on')){ msg.innerHTML = '點擊發光的眼睛射擊'; msg.classList.add('on'); }
     if (t >= END()) setPlaying(false); else requestAnimationFrame(tick);
   }
 
@@ -330,12 +393,32 @@ p+p{margin-top:1em}
     if (t >= END()) t = 0;
     setPlaying(!playing);
   });
-  btnReplay.addEventListener('click', () => { if (reduce.matches) return; t = 0; setPlaying(true); });
+  btnReplay.addEventListener('click', () => {
+    shot = null; msg.classList.remove('on'); msg.innerHTML = '';
+    if (reduce.matches){ draw(); return; }
+    t = 0; setPlaying(true);
+  });
+  const pos = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  cv.addEventListener('pointermove', e => {
+    aim = pos(e);
+    cv.classList.toggle('aim', canShoot());
+    if (!playing) draw();
+  });
+  cv.addEventListener('pointerleave', () => { aim = null; if (!playing) draw(); });
+  cv.addEventListener('click', e => { const q = pos(e); aim = q; shoot(q.x, q.y); });
+  // 鍵盤：Enter 射向最大的一對眼睛
+  cv.tabIndex = 0;
+  cv.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const i = C.eyes.reduce((b, x, k, a) => x.radius > a[b].radius ? k : b, 0);
+    const q = M.transformPoint(new DOMPoint(C.eyes[i].x, C.eyes[i].y)); shoot(q.x, q.y);
+  });
 
   (async () => {
     try { C = await (await fetch('forest-animation-config.json')).json(); } catch { C = FALLBACK; }
     [bg, finalImg] = await Promise.all([load(C.background), load(C.finalFrame)]);
-    if (reduce.matches){ t = END(); setPlaying(false); }
+    if (reduce.matches){ t = END(); setPlaying(false); msg.innerHTML = '點擊發光的眼睛射擊'; msg.classList.add('on'); }
     else { icon.setAttribute('d', PLAY); btnPlay.setAttribute('aria-label', '播放'); }
     new ResizeObserver(resize).observe(cv);
     // 進入畫面時自動播放一次
