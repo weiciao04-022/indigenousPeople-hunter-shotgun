@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>紙上的法律，山裡的現實（v2 草稿）</title>
-<meta name="claude:search" content="原住民自製獵槍新制專題網站的草稿原型。開場是捲動推進的夜間獵徑動畫，讀者可點擊射擊，接著以點陣圖與長條圖呈現新舊獵槍數量和安全訓練人數。紙張格線風格的捲動式互動新聞。">
+<title>原住民自製獵槍改革之路，更安全的狩獵傳統如何成為可能？</title>
+<meta name="claude:search" content="原住民自製獵槍新制的互動新聞專題網站。開場是手繪山徑逐層上色，接著是夜間獵徑動畫，讀者可在 10 秒內射擊林間發光的眼睛。內文為白底黑字長文，穿插滿版照片與隨捲動升起的文字圖卡、圖表與註解。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -35,6 +35,7 @@ body{margin:0;color:var(--ink);background:#fff;font-family:var(--body);font-size
   opacity:0;pointer-events:none;width:90%}
 .title h1{font-family:var(--serif);text-wrap:balance;word-break:keep-all;font-size:clamp(32px,6.4vw,68px);line-height:1.25;margin:0;
   text-shadow:0 2px 24px rgba(10,14,10,.75),0 0 2px rgba(10,14,10,.6)}
+@media (max-width:700px){.title h1{font-size:26px;word-break:normal;line-height:1.4}.title h1 br{display:none}}
 .title p{font-size:clamp(15px,2vw,20px);margin-top:10px;text-shadow:0 1px 12px rgba(10,14,10,.8)}
 .fade{position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;
   background:linear-gradient(to bottom,rgba(20,24,20,0),rgba(20,24,20,.55))}
@@ -58,7 +59,8 @@ body{margin:0;color:var(--ink);background:#fff;font-family:var(--body);font-size
 #night .msg .n{font-family:var(--mono);font-size:1.25em}
 #night .reveal{position:absolute;left:0;right:0;top:9%;bottom:28%;display:flex;justify-content:center;align-items:center;gap:4vw;pointer-events:none}
 #night .rv{margin:0;height:100%;max-width:42vw;display:flex;flex-direction:column;align-items:center;opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
-#night .rv img{height:calc(100% - 2.2em);width:auto;max-width:100%;object-fit:cover;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#night .rv img{height:calc(100% - 3.4em);width:auto;max-width:100%;object-fit:cover;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#night .rv figcaption small{display:block;font-size:12px;font-weight:400;opacity:.75;margin-top:2px}
 #night .rv figcaption{color:#f6f3ec;font-size:clamp(16px,2vw,20px);font-weight:700;margin-top:.5em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 #night .rv.l{transform:translateX(-60vw)} #night .rv.r{transform:translateX(60vw)}
 #night .reveal.on .rv{transform:none;opacity:1}
@@ -141,7 +143,7 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
     <img class="layer" src="img/s00-3-trees.jpg" alt="">
     <img class="layer" src="img/s00-4-color.jpg" alt="山間小徑，兩旁長草，彎曲的樹枝橫過上方">
     <div class="title" id="title">
-      <h1>紙上的法律，山裡的現實</h1>
+      <h1>原住民自製獵槍改革之路，<br>更安全的狩獵傳統如何成為可能？</h1>
       <p>原民獵槍新制上路後的平行時空</p>
     </div>
     <div class="fade" aria-hidden="true"></div>
@@ -156,8 +158,8 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
   <div class="stage">
     <canvas id="nightCv" role="img" aria-label="第一人稱走在夜間山徑，林間陸續亮起五對反光的眼睛"></canvas>
     <div class="reveal" id="nReveal" aria-hidden="true">
-      <figure class="rv l"><img src="img/photo/reveal-flying-squirrel.jpg" alt="飛鼠"><figcaption>飛鼠</figcaption></figure>
-      <figure class="rv r"><img src="img/photo/reveal-civet.jpg" alt="果子狸"><figcaption>果子狸</figcaption></figure>
+      <figure class="rv l"><img src="img/photo/reveal-flying-squirrel.jpg" alt="飛鼠"><figcaption>飛鼠<small>圖／顏貝恩攝</small></figcaption></figure>
+      <figure class="rv r"><img src="img/photo/reveal-civet.jpg" alt="果子狸"><figcaption>果子狸<small>圖／黃暐喬攝</small></figcaption></figure>
     </div>
     <p class="msg" id="nMsg" aria-live="polite"></p>
     <div class="ctrl">
