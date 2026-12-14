@@ -24,7 +24,7 @@ body{margin:0;color:var(--ink);background:var(--surface);
 .n{font-family:var(--mono);font-weight:600}
 .tag{font:600 12px var(--mono);letter-spacing:.08em;color:var(--ink-3)}
 .todo{background:#fff3c4;border-bottom:1px dashed #b38b00;padding:0 3px}
-.ph{color:var(--ink-3);font-size:14px;line-height:1.7;margin:28px 0;padding:56px 0;text-align:center;background:linear-gradient(to bottom,transparent,rgba(120,105,75,.08),transparent)}
+.ph{color:var(--ink-3);font-size:14px;line-height:1.7;margin:0;padding:72px 0;text-align:center;background:linear-gradient(to bottom,transparent,rgba(120,105,75,.08),transparent)}
 
 /* ---------- 序章：手繪疊圖 ---------- */
 #intro{height:520vh;position:relative;background:#e6e1d6}
@@ -64,17 +64,13 @@ body{margin:0;color:var(--ink);background:var(--surface);
 /* ---------- 內文 ---------- */
 main{max-width:720px;margin:0 auto;padding:0 20px 120px}
 section.ch{padding-top:90px}
+main{padding-top:40px}
 section.ch h2{font-size:26px;line-height:1.45;margin:6px 0 18px}
 .card{margin:44px 0}
 .card h3{margin:0 0 8px;font-size:18px}
 .src{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.6}
 p+p{margin-top:1em}
 .beat{font:600 11px var(--mono);color:var(--hl);display:block;margin-bottom:4px}
-
-/* 點陣圖 */
-#dots{width:100%;display:block}
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 
 /* 長條 */
 .bars .row{display:grid;grid-template-columns:8.5em 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
@@ -90,8 +86,18 @@ p+p{margin-top:1em}
 .compare .A h4{color:var(--a-dark)} .compare .B h4{color:var(--b-dark)} .compare .O h4{color:var(--ink-3)}
 @media (max-width:600px){.compare{grid-template-columns:1fr}}
 
-.ending{background:#07090a;color:#eee8da;padding:120px 20px;text-align:center}
-.ending blockquote{font-family:var(--serif);font-size:clamp(22px,4vw,32px);margin:0 auto;max-width:640px}
+.byline{font-size:13px;line-height:1.8;color:var(--ink-3);margin-top:100px;padding-top:16px;border-top:1px solid var(--rule)}
+figure{margin:36px 0}
+figcaption{font-size:13.5px;color:var(--ink-3);line-height:1.6;margin-top:8px}
+.chart .ct{font-weight:700;font-size:17px;margin-bottom:10px}
+.photo img{display:block;width:100%;height:auto}
+.mark{position:relative}.mark svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:9}
+.anno{all:unset;cursor:pointer;color:var(--ink);border-bottom:1.5px dotted var(--b);padding-bottom:1px;white-space:nowrap}
+.anno svg{width:.8em;height:.8em;margin-left:2px;vertical-align:.05em;fill:none;stroke:var(--b);stroke-width:1.6;stroke-linecap:round;transition:transform .2s}
+.anno[aria-expanded=true] svg{transform:rotate(180deg)}
+.anno:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.anno-box{background:#ebe6da;font-size:15px;line-height:1.75;color:var(--ink-2);padding:14px 18px;margin:12px 0 4px}
+.anno-box b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.bars .fill{transition:none}}
 </style>
 </head>
@@ -128,98 +134,104 @@ p+p{margin-top:1em}
 </section>
 
 <main>
-  <!-- ===================== 第一章（分鏡 5–7） ===================== -->
+  <!-- 開頭：偉安、新制、數量（分鏡 5–6） -->
   <section class="ch" id="ch1">
-    <span class="tag">第一章</span>
-    <h2>新制來了</h2>
-    <span class="beat">分鏡 5</span>
-    <p><span class="todo">［暐喬撰寫］</span>2025 年 3 月 15 日，內政部、國防部、原民會共同發布新的自製獵槍管理辦法<span class="todo">（全名待核）</span>：新增可進口零件組裝的「甲式」，以及須具備護弓、保險並通過檢測的「乙式」；舊制取得槍證的獵槍仍然合法。</p>
+    <p>頭燈強光照亮夜間獵徑，獵人轉頭、站定、抬槍，指向林間發光的眼睛。排灣族青年偉安（化名）手中96公分長的栓動式獵槍，是他的第一把、也是唯一一把獵槍。鐵刀木槍托、鋼製槍管到扳機，皆由他親手磨製焊接。</p>
+    <p>仍會狩獵的原民族人所使用的，大多是這類傳統自製獵槍。不過，這把槍在政府的眼中並不安全：據警政署調查指出，傳統自製獵槍因為缺乏保險裝置，在過去常發生膛炸、走火等意外，因此內政部、國防部及原住民族委員會於2025年3月15日共同發布《原住民漁民自製獵槍魚槍許可及管理辦法》（以下簡稱《獵槍管理辦法新制》），引入「甲式自製獵槍」，從俄羅斯、土耳其等國進口、可拼裝成一整把制式槍枝的零件，希望保有自製獵槍精神同時，保障族人用槍安全。</p>
+    <p>儘管新制上路近2年，全國仍僅有47支甲式獵槍，通過檢測的乙式獵槍更僅有8支。相比之下，據原民會所述已登記的舊式獵槍達7552支，依然是許多族人的首選。來自卑南族大巴六九部落、長期研究自製獵槍的Malivan Kawru表示，國家規定國家的，部落裡五十歲以上的獵人仍活在自己的「平行時空」：「我還是喜歡用我們自己喜得釘的這個舊式的槍，因為我們知道山上的環境，跟我們使用槍枝的一些安全規範。」</p>
+  </section>
 
-    <div class="card">
-      <span class="beat">分鏡 6</span>
-      <h3>新制上路快兩年，換槍的人有多少？</h3>
-      <canvas id="dots" aria-label="點陣圖：舊式 7552 把、甲式 47 把、乙式 8 把" role="img"></canvas>
-      <div class="legend">
-        <span><i style="background:var(--old)"></i>舊制登記獵槍 <span class="n">7,552</span></span>
-        <span><i style="background:var(--a)"></i>甲式 <span class="n">47</span></span>
-        <span><i style="background:var(--b)"></i>乙式通過檢測 <span class="n">8</span></span>
+  <!-- 「安全不能妥協」：歷史、警政署、護弓保險、彈藥（分鏡 8–10） -->
+  <section class="ch" id="ch2">
+    <h2>「安全不能妥協」：制式獵槍重回，確保用槍更安全</h2>
+    <p>山的另一端，來自花蓮光復阿美族沙荖部落的Jiru拿起新的甲式獵槍，他將槍托放上肩膀，在一塊蔓草叢生的空地示範進口霰彈獵槍的射擊。面朝海岸山脈，他撥開保險鈕、槍管折半露出彈膛、塞入兩顆獨彈、折回槍管關保險、扣下板機——一聲轟響，緊靠槍柄的身軀因後座力一震，槍口隨即逸出灰色硝煙。</p>
+    <figure class="photo"><img src="img/photo/jiru-04118.jpg" alt="Jiru 舉槍射擊，槍口冒出硝煙" loading="lazy"><figcaption>圖／黃暐喬攝</figcaption></figure>
+    <p>Jiru手上的甲式獵槍，全台僅有47把，由國外軍工廠產製、檢驗，屬於新制後內政部許可購置的23款甲式獵槍之一。然而，制式獵槍並非第一次出現在台灣。獵槍的進入最早能追溯至荷蘭統治時期，直到日治時期政府沒收原民獵槍，又為避免缺乏狩獵工具造成民怨，首次以官方名義引入制式獵槍。</p>
+    <figure><div class="ph">圖表待放</div><figcaption>圖表製作/陳心容</figcaption></figure>
+    <p>1983 年因重大社會案件催生《槍砲彈藥刀械管制條例》，原民取得制式子彈受限，導致了火繩槍、自行改製的「前膛式獵槍」的出現，也就是須自行抓量火藥、從槍口與彈丸同時填入，高度仰賴獵人經驗。儘管1997 年《生活習慣特殊國民獵槍魚槍刀械管理辦法》公布，也只為就地合法前述槍枝，並無回到使用制式槍枝的時代。</p>
+    <p>目前原民社會常見的，多半以俗稱「喜得釘」的工業用打釘槍改製，從槍管口塞入彈丸，再從槍管後方開口（後膛）塞入喜得釘的「準後膛槍」，安全性雖提升，仍不及使用制式子彈（火藥、彈頭與彈殼合為一體）、當代廣泛流通的後膛槍。博士論文以原住民狩獵為題、現任地球公民基金會議題部主任的呂翊齊指出，《槍炮條例》未制定前，原民狩獵僅受《狩獵法》規範較為寬鬆，「現在則是慢慢地又要自由，可是還是沒有比五、六〇年代自由。」</p>
+    <figure><div class="ph">圖表待放</div><figcaption>圖表製作/陳心容</figcaption></figure>
+    <p>2013年發生的王光祿案促成第803號釋憲案，喚起政府對原民狩獵權的重視。相隔十餘年，自製獵槍新制希望進一步加強原民用槍安全，也是為了掌握實際槍枝數量。舊制時期獵槍雖然可申請槍證合法使用，但槍證數量和實際數量差異懸殊。在泰雅族部落長大、現為台灣狩獵研究會發起人的郭厚志以烏來為例，用以狩獵的槍枝登記比例不到十分之一。</p>
+    <p>警政署保安組許可受訪表示，「如果今天這個槍是非法狀態——因為我們也都知道，有一些人他有槍，但他沒有去申請——這樣的情況，如果（原民）受到槍傷或是誤擊了，原住民會願意主動跟警察講嗎？」因此，警政署雖指出原住民獵槍經常發生走火意外，卻無法提供明確事故件數與傷亡人數。</p>
+    <p>警政署最初希望以甲式獵槍全面淘汰乙式獵槍，但部落出現反彈聲浪，因此採甲、乙式並行，同時舊制申請的獵槍仍然合法的模式。新制之後族人手工組裝的獵槍若要申請槍證，需通過六次摔槍等技術檢測。許可強調，原先舊式自製獵槍沒有規格化生產，部分獵槍沒有護弓、保險，導致誤擊狀況時常發生。儘管乙式獵槍的六次摔槍程序引起族人不滿，他重申，「管理上我們可以方便原住民就方便原住民，但是只有安全，這個是不能妥協的。」</p>
+    <figure class="photo">
+      <div class="mark">
+        <img src="img/photo/jiru-03904.jpg" alt="獵槍的扳機護弓與保險鈕特寫" loading="lazy">
+        <svg viewBox="0 0 2000 1500" aria-hidden="true">
+          <ellipse cx="660" cy="340" rx="440" ry="430" stroke="#3fae5c"/>
+          <circle cx="950" cy="830" r="120" stroke="#e0362c"/>
+        </svg>
       </div>
-      <p class="src">一點代表一把槍。來源：原民會（7,552，時間點待核）；甲式、乙式數字來源待補。<span class="todo">待核：單位是「把」還是「人」；7,552 與立委質詢「將近 7,500」（2025 年底）不同時點。</span></p>
-    </div>
+      <figcaption>2025年3月15日共同發布《原住民漁民自製獵槍魚槍許可及管理辦法》所規定之乙式自製獵槍必須具備護弓、保險，以避免誤擊、走火等情況發。綠色圈起處為護弓，紅色圈起處為保險。圖/黃暐喬攝</figcaption>
+    </figure>
+    <p>儘管Jiru同時擁有甲式與乙式自製獵槍，並自認更支持以「科技改良傳統」，他自己卻從沒拿甲式獵槍去打獵過，只有教學使用，「如果說我用我這把甲式叫打鳥，打下去，比較小的都散了你怎麼吃。」他說，且傳統上獵物帶回部落先跟長輩分享，「那個散彈槍一打下去你子彈找不出來，老人家一咬牙齒就斷掉了。」</p>
+    <figure class="photo"><img src="img/photo/jiru-03964.jpg" alt="喜得釘短釘與黃色、白色霰彈彈藥並排" loading="lazy"><figcaption>前方金屬為喜得釘短釘，用於乙式自製獵槍及舊式自製獵槍；後方黃色與白色較大的彈藥為甲式自製獵槍所使用霰彈彈藥，分為打出去單顆、九顆及數十顆。  圖/黃暐喬攝</figcaption></figure>
+  </section>
 
-    <div class="card">
-      <span class="beat">分鏡 7</span>
-      <h3>要先上完安全訓練，才能申請</h3>
+  <!-- 門檻：安全訓練課程（分鏡 7、11） -->
+  <section class="ch" id="ch3">
+    <p>新制後要申請獵槍，皆需通過官方安全訓練課程。根據立法委員王美惠質詢指出，至去年12月底已登記的獵槍將近 7,500 支，能推估大約 4,005 人有狩獵需求。然而課程第一年僅辦兩場、共100人參與，直到2026年12月底前，更是一場未辦。原住民族委員會年末公布將加開40場、預計2000人參與。然而課程皆辦在位於宜蘭、林口等地的靶場，對許多族人交通不便，僅在平日授課、線上報名與全國語的形式都成為族人取得新式槍枝的門檻。</p>
+    <figure class="chart">
+      <p class="ct">要先上完安全訓練，才能申請</p>
       <div class="bars" id="bars">
         <div class="row"><span>持有獵槍人數</span><div class="track"><div class="fill" style="--w:100%;background:var(--old)"><span class="val">約 4,005 人</span></div></div></div>
-        <div class="row"><span>115 年規劃名額</span><div class="track"><div class="fill" style="--w:49.9%;background:var(--ink-3)"><span class="val">2,000 人（40 場）</span></div></div></div>
+        <div class="row"><span>115 年規劃名額</span><div class="track"><div class="fill" style="--w:49.9%;background:var(--ink-3)"><span class="val">2,000 人</span></div></div></div>
         <div class="row"><span>2025 年通過訓練</span><div class="track"><div class="fill" style="--w:2.4%;background:var(--a)"><span class="val">98 人</span></div></div></div>
       </div>
-      <p class="src">來源：立法院 iVOD 167155 王美惠委員質詢（4,005、98，2025 年底）；2,000 名額出自文稿，來源待補。<span class="todo">注意：4,005 是「持有獵槍人數」，文稿寫成「推估有狩獵需求」，口徑要改。</span></p>
-    </div>
-  </section>
-
-  <!-- ===================== 第二章（分鏡 8–10） ===================== -->
-  <section class="ch" id="ch2">
-    <span class="tag">第二章</span>
-    <h2>甲式、乙式、舊式，差在哪裡</h2>
-    <span class="beat">分鏡 8</span>
-    <p><span class="todo">［暐喬撰寫］</span>警政署認為，舊式獵槍缺少護弓和保險，容易誤擊、走火。<span class="todo">（警政署無法提供事故件數，不寫成已證實）</span></p>
-    <div class="ph">照片：乙式獵槍的護弓（綠圈）與保險（紅圈）<br>黃暐喬攝｜未授權公開前不放</div>
-
-    <span class="beat">分鏡 9</span>
-    <div class="compare">
-      <div class="A"><h4>甲式</h4>進口零件組裝的霰彈槍；子彈打出去分單顆、九顆、數十顆。</div>
-      <div class="B"><h4>乙式</h4>族人自製，須具護弓、保險並通過國防部檢測（含摔槍）。<span class="todo">定義待核</span></div>
-      <div class="O"><h4>舊式</h4>多為喜得釘改製的準後膛槍，用喜得釘短釘擊發。</div>
-    </div>
-    <div class="ph">照片：喜得釘短釘 vs 霰彈彈藥<br>黃暐喬攝｜未授權公開前不放</div>
-
-    <span class="beat">分鏡 10</span>
-    <div class="ph">動畫示意：乙式檢測（摔槍六次等）<br>待暐喬畫圖</div>
-  </section>
-
-  <!-- ===================== 第三章（分鏡 11） ===================== -->
-  <section class="ch" id="ch3">
-    <span class="tag">第三章</span>
-    <h2>門檻</h2>
-    <span class="beat">分鏡 11</span>
-    <p><span class="todo">［暐喬撰寫］</span>課程辦在靶場或城市，平日上課、線上報名、華語授課。</p>
-    <div class="card">
-      <h3>從部落搭火車去上課（2025 年第二梯次，嘉義市）</h3>
+      <figcaption>資料來源：立法院 iVOD 167155 王美惠委員質詢（4,005、98，2025 年底）；2,000 名額來源待補。</figcaption>
+    </figure>
+    <figure class="chart">
+      <p class="ct">從部落搭火車去上課（2025 年第二梯次，嘉義市）</p>
       <div class="bars" id="rail">
         <div class="row"><span>臺東</span><div class="track"><div class="fill" style="--w:100%;background:var(--b)"><span class="val">191 分鐘</span></div></div></div>
         <div class="row"><span>高雄（那瑪夏）</span><div class="track"><div class="fill" style="--w:64.9%;background:var(--b)"><span class="val">124 分鐘</span></div></div></div>
         <div class="row"><span>水里（信義鄉）</span><div class="track"><div class="fill" style="--w:58.1%;background:var(--b)"><span class="val">111 分鐘</span></div></div></div>
       </div>
-      <p class="src">只算鐵路時間；部落到車站、車站到會場尚待查。來源：<code>data/rail_routes.csv</code>（2026-11-12 查詢）。<span class="todo">文稿寫靶場在「宜蘭、林口」，但資料顯示 2025 年兩梯次在林口頂福靶場與嘉義市，請核對。</span></p>
-    </div>
-    <div class="ph">選項：3D 獅子鄉地形 × 甲式申請流程（沿用舊站 <code>js/terrain.js</code>）<br>待暐喬決定是否放入</div>
+      <figcaption>只計鐵路時間，部落到車站、車站到會場未計。資料來源：臺鐵時刻表（2026-11-12 查詢）。</figcaption>
+    </figure>
+    <p>政府以安全為訴求，族人只覺得程序繁冗。「對老人來講，我幹嘛還要去？我就是一把槍拿去山上，還要拿到證才能合法擁有槍支？」住在那瑪夏區南沙魯里的獵人 Tahai Isnankuan 說，參加前兩場安全訓練的族人以年輕人為主，拿到甲式獵槍的更少之又少——整個高雄市只有一把，是那瑪夏區一名年輕族人，平時在山下工作，拿到槍後一次都沒用。</p>
+    <p>Tahai 說，包含自己在內的族人其實都想要甲式獵槍，「我們這邊有人從聽到說要有進口槍，一直等，等到死掉了都還沒有。他說一直期待有那把槍上山，比較安全。」</p>
   </section>
 
-  <!-- ===================== 第四章（分鏡 12） ===================== -->
+  <!-- 新制後的平行時空（分鏡 12） -->
   <section class="ch" id="ch4">
-    <span class="tag">第四章</span>
-    <h2>仍用舊式獵槍的理由</h2>
-    <span class="beat">分鏡 12</span>
-    <p><span class="todo">［暐喬撰寫］</span>偉安的墊片卡槽、Malivan 的槓動滑套退殼，都是獵人自己想出來的工藝。</p>
-    <div class="ph">互動：點選槍的部位看說明（墊片卡槽／滑套／槍托刻號）<br>待暐喬畫線稿</div>
+    <h2>新制後的平行時空：仍使用舊式獵槍的族人們</h2>
+    <p>槍枝在大眾眼中或許只是狩獵工具，但對一些原住民來說，製槍的技藝是不同的狩獵習慣和生活經驗的結合。偉安身為國軍現役，便從軍規步槍得到修改退殼零件靈感：「我們部隊的槍都會有槍機頭，前面有一個退殼鉤，它的用意就是扣住<button class="anno" aria-expanded="false" aria-controls="anno1">底火<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>這邊。這個凸出來的地方是一個小鐵鉤，擊發後往後拉的時候，也會把它拉出來。」</p>
+    <div class="anno-box" id="anno1" hidden><b>底火</b>負責引燃火藥以推動子彈射出的裝置</div>
+    <p>傳統喜得釘擊發後，必須另外拿通槍條把底火通出來，為省去繁瑣步驟，他自己研發出墊片卡槽的巧思——將1mm加厚到2mm的鐵片打洞、拿銼刀修磨出剛好的尺寸來卡住底火，太鬆就點快乾固定，讓退殼變得更迅速。</p>
+    <figure><div class="ph">照片待放</div><figcaption>獵人展示傳統狩獵所使用的彈藥，體積小巧，外觀呈金屬色澤，頂端帶有收束狀的紋路。圖／ 顏貝恩攝</figcaption></figure>
+    <p>Malivan的槍也具有同樣的巧思。他最引以為傲的，莫過於自創的槓動式滑套自動退殼系統，這套設計結合了美國溫徹斯特步槍結構，以及暑假回部落看見大家玩竹筒水槍的推拉動作，讓他靈機一動：「把手向前、滑套向後，剛好跟竹筒水槍很像，就可以把喜得釘彈殼退出來，不需要通槍條。」</p>
+    <figure class="photo"><img src="img/photo/mal-03673.jpg" alt="Malivan 自製獵槍的槓桿與槍機特寫" loading="lazy"><figcaption>圖／黃暐喬攝</figcaption></figure>
+    <p>這些心血與創意的結晶，在法規下卻不被重視。在舊制申請槍證時，部分縣市警方會直接在木製槍托上刻下槍號，談起這段經歷，Malivan表示：「我就跟議員講說，我們辛辛苦苦做的工藝品，你大筆一揮，就刻成這個樣子。」甚至有族人只是在槍托雕花，就被認定為違規改造而遭到沒收。</p>
+    <figure><div class="ph">照片待放</div><figcaption>木架上陳列著Malivan的自製獵槍，木製槍身刻有細緻的菱形紋路，展現部落傳統狩獵文化與工藝特色。 圖／ 顏貝恩攝</figcaption></figure>
   </section>
 
-  <!-- ===================== 終章（分鏡 13） ===================== -->
+  <!-- 被山神祝福的人（分鏡 13） -->
   <section class="ch" id="ch5">
-    <span class="tag">終章</span>
     <h2>被山神祝福的人</h2>
-    <span class="beat">分鏡 13</span>
-    <p><span class="todo">［暐喬撰寫］</span>排灣族語的「獵人」，本意是被山神祝福的人；阿美族語的獵物 tama'，是山神與祖靈的禮物。</p>
+    <p>然而，學會用槍和成為獵人是兩回事。屏東縣霧臺鄉大武村長麥庸正表示：「真正的獵人，並不只是懂得使用獵槍，更重要的是了解山林、熟悉土地、尊重動物生命，知道祖靈留下的禁忌與規範，也懂得上山前的預兆，以及狩獵過程中應有的倫理與道德。」</p>
+    <p>獵人對於他而言，他擔心的不是傳統獵槍會不會被新的工具取代，而是當工具越來越進步，真正懂得山林、尊重生命、理解狩獵文化的獵人，卻越來越少。</p>
+    <p>在部落裡，獵人是具有聲望的角色，不僅要有豐富的打獵經驗，也要有分享獵物的精神，具有一定的文化意涵，因此為避免外界誤會，不少人不會自稱為獵人，Malivan便是其中一例。「有些人自己打過一兩隻飛鼠，就覺得它就是獵人。」即便有不少打獵經驗，他仍然認為：「像我這樣不是住在部落的、在研究，那我也不會說我是獵人。」</p>
+    <p>原住民對獵人身分的敬重，體現在不同族語的說法裡。Malivan指出，卑南族語裡沒有「獵人」一詞，而是直接以「男子」或「男子氣概」稱呼；偉安也提到，排灣族語中的「獵人」，本意是指「被山神祝福的人」，並沒有可以直譯成中文的單詞；而在阿美族語中，獵物被稱為 tama&#x27;，原意是「山神與祖靈所賜予的禮物」。</p>
+    <figure><div class="ph">照片待放</div><figcaption>在偉安常去的獵場裡，飛鼠的眼睛在黑暗中，因為頭燈照射而發亮。   圖/顏貝恩攝</figcaption></figure>
+    <p>打獵的意義，也不是出於興趣或自身溫飽，而是基於「分享」的精神，將獵到的動物供部落族人溫飽。Tahai表示在布農族裡，男人會將一生的智慧傾注於狩獵期間，他也觀察到，會狩獵、有經驗的人通常擁有更多布農族特徵，「就是會分享，然後很少講話、也不大會說謊，會尊敬自然，然後不會很驕傲。」Tahai說。</p>
+    <p>擁有這樣的文化底蘊，卻因為複雜的行政程序，使原住民在實踐文化權時綁手綁腳。使Malivan感嘆，如果部落、原民會、警政署卡在溝通上的「三角習題」中，政策的實行和部落的運轉也會處於「平行時空」，使行政單位說一套，族人在部落做一套。</p>
   </section>
+
+  <!-- 安全與文化的共融社會（分鏡 13） -->
+  <section class="ch" id="ch6">
+    <h2>安全與文化的共融社會</h2>
+    <p>面對自製獵槍雙軌制上路，狩獵的族人們看似有了更多的選擇，但問題是，這樣的新制是否能幫助原住民族狩獵文化繼續延續下去。</p>
+    <p>關於警政署一再強調舊式獵槍缺乏保險，Malivan則認為，加裝保險與否，並不足以判斷獵槍是否安全，狩獵的族人是否掌握山林情況、是否知道如何安全使用，同樣重要。</p>
+    <p>鄒族獵人協會成員、同時是安全訓練種子教官Voyu Yasiungu 指出，槍枝安全檢測立意良善，但自製獵槍不只作為狩獵工具，更是工藝品與具有傳承原住民狩獵文化的意義。</p>
+    <p>「不是說你去上一門課，就能去打獵。」Malivan說。比起如何操作槍枝，他認為更重要的會是如何看待狩獵行為在原住民文化的意義。</p>
+    <p>談起年少時學狩獵，Tahai分享，他從跟著長輩上山，將獵物背回來開始。在學會打獵之前，族人應該先學會怎麼在山上走路、怎麼判斷哪些獵物該打、什麼時候該回家了。若取得獵槍資格，卻總是貪圖方便，開著卡車、帶著最新型的獵槍，Tahai直言：「那是屠夫。」</p>
+    <p>「真正的獵人，可能正在逐漸消失。」麥庸正說，工具的更新和文化的延續並無法畫上等號，在討論甲式獵槍的申請和必要性時，不應該只停留在武器性能和使用便利性的層面。「如何兼顧使用安全、野生動物保育、族人實際需求，以及原住民族傳統狩獵文化的主體性才是這個社會需要一起思考的。」麥庸正說明。</p>
+      <p>在山林裡手持的槍枝，在大眾眼中或許只是一把狩獵的工具，但在原住民的骨子裡，槍枝的技藝更刻印著從老一輩到年輕世代的情感傳承。偉安的第一把舊式自製獵槍，是參考哥哥、爸爸和部落前輩的槍枝手作而成，已經用了六年。「我覺得這把就夠用了，除非他壞掉。」偉安說，他帶著這份向兄長與部落前輩習得的技藝，陪伴他繼續走進山林。</p>
+  </section>
+  <p class="byline">報導撰寫：陳心容、陳彥蓉、黃暐喬、林建宇、顏貝恩</p>
 </main>
 
-<section class="ending">
-  <span class="beat" style="color:#ffb27a">分鏡 14</span>
-  <blockquote>「我覺得這把就夠用了，除非他壞掉。」</blockquote>
-  <p style="margin-top:14px;opacity:.7">——偉安（化名）</p>
-</section>
 
 <script>
 /* ========== 序章：依捲動進度疊圖 ========== */
@@ -362,9 +374,7 @@ p+p{margin-top:1em}
       ? '你射中了一隻＿＿。<small>（物種待受訪者確認）</small>'
       : '沒射中。眼睛一閃，全都消失在林間。';
     msg.classList.add('on');
-    setTimeout(() => {
-      msg.innerHTML = '你手上這把，是甲式自製獵槍。<br>但全台灣拿到甲式的，只有 47 把。<small>（分鏡 4｜正式文字待暐喬撰寫）</small>';
-    }, 2600);
+    setTimeout(() => msg.classList.remove('on'), 3200);
     fx();
   }
   // 射擊後的短動畫（閃光、眼睛淡出），播放停止時也要跑
@@ -430,37 +440,12 @@ p+p{margin-top:1em}
   })();
 }
 
-/* ========== 點陣圖：7552 / 47 / 8 ========== */
-(() => {
-  const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
-  const data = [{n:47,c:'#2f6b4f'},{n:8,c:'#9a5a2c'},{n:7552,c:'#b3ac9c'}];
-  const total = data.reduce((s,d)=>s+d.n,0);
-  let shown = 0, started = false;
-  function size(){
-    const w = cv.clientWidth, dpr = Math.min(devicePixelRatio||1,2);
-    const step = w < 500 ? 4 : 5, cols = Math.floor(w/step), rows = Math.ceil(total/cols);
-    cv.style.height = rows*step + 'px';
-    cv.width = w*dpr; cv.height = rows*step*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    return {step, cols};
-  }
-  let g = size();
-  function draw(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    let i = 0;
-    for (const d of data){
-      ctx.fillStyle = d.c;
-      for (let k=0;k<d.n;k++,i++){
-        if (i >= shown) return;
-        const x = (i%g.cols)*g.step + g.step/2, y = Math.floor(i/g.cols)*g.step + g.step/2;
-        const r = d.n < 100 ? g.step*.5 : g.step*.32;
-        ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
-      }
-    }
-  }
-  function tick(){ shown = Math.min(total, shown + (matchMedia('(prefers-reduced-motion: reduce)').matches ? total : 120)); draw(); if (shown < total) requestAnimationFrame(tick); }
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started){ started = true; tick(); } }), {threshold:.2}).observe(cv);
-  addEventListener('resize', () => { g = size(); draw(); });
-})();
+/* ========== 註解（點擊展開） ========== */
+document.querySelectorAll('.anno').forEach(b => b.addEventListener('click', () => {
+  const box = document.getElementById(b.getAttribute('aria-controls'));
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open); box.hidden = !open;
+}));
 
 /* ========== 長條圖進場 ========== */
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.querySelectorAll('.fill').forEach(f => f.classList.add('on')); }), {threshold:.4})

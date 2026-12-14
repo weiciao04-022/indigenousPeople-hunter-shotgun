@@ -1,0 +1,5 @@
+
+# 本機挑照片用的暫存檔
+_to_delete/contact/
+_to_delete/unused-photo/
+.DS_Store
