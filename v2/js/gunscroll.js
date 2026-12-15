@@ -73,6 +73,16 @@ export function setupGunSection(cfg){
     const th = -Math.PI / 2 + e * Math.PI * 2;
     const target = new THREE.Vector3().lerpVectors(new THREE.Vector3(), focus, e);
     const camPos = new THREE.Vector3(target.x + Math.cos(th) * r, target.y + lerp(.32, .07, e), target.z - Math.sin(th) * r);
+    // 特寫：在 cfg.closeup.g 的區間把鏡頭拉到指定部位旁（例如裝彈時的彈膛）
+    if (cfg.closeup && model.closeupPos){
+      const [a, b, c, d] = cfg.closeup.g;
+      const w = ease(Math.min(seg(g, a, b), 1 - seg(g, c, d)));
+      if (w > 0){
+        const ct = model.closeupPos(), o = cfg.closeup.offset;
+        target.lerp(ct, w);
+        camPos.lerp(new THREE.Vector3(ct.x + o[0], ct.y + o[1], ct.z + o[2]), w);
+      }
+    }
 
     // 模擬射擊（只做外觀：後座、槍口閃光、煙）
     const back = ease(seg(f, 0, .35));

@@ -399,7 +399,7 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
     { eyes:{x:1110, y:690, gap:24, r:4.0, rot:.08},  show:.10, auto:.20, until:.52,
       img:'img/ai/dead-civet.png', at:{x:950, y:790, w:360} },             // 果子狸：路右側草叢（x 落在 760–1120，手機直式也看得到）
     { eyes:{x:1090, y:395, gap:20, r:3.4, rot:-.15}, show:.58, auto:.66, until:1.01,
-      img:'img/ai/dead-flying-squirrel.png', at:{x:920, y:830, w:400} }    // 飛鼠：右側樹枝，打中後落在路上
+      img:'img/ai/dead-flying-squirrel.png', at:{x:930, y:850, w:270} }    // 飛鼠：右側樹枝，打中後落在路上
   ];
   const CARDS = [['nCardA', .20, .34], ['nCardB', .66, .80]];   // 文字圖卡由下往上捲過
   const FIGS  = [['nFig1', .34, .50], ['nFig2', .80, .97]];     // 圖解淡入淡出
@@ -630,6 +630,7 @@ const center = o => new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector
 setupGunSection({
   sec: $('jia'), canvas: $('jia3d'),
   gun: [.22, .68], fire: [.68, .78],
+  closeup: { g: [.14, .24, .48, .56], offset: [-.13, .28, .33] },   // 裝彈時鏡頭貼近彈膛（g＝槍段落內進度）
   parts: { monoblock: [.30, .52], safety: [.58, .76], trigger_guard: [.80, 1] },
   videos: [{ el: $('jiaV1'), range: [0, .18] }, { el: $('jiaV2'), range: [.82, 1] }],
   layers: [[$('jiaV1'), 0, 0, .18, .22], [$('jia3d'), .18, .22, .78, .82], [$('jiaNote'), .18, .22, .78, .82],
@@ -643,7 +644,9 @@ setupGunSection({
     const seg = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
     res({
       root, focus: nodes.receiver,
-      animate: g => mixer.setTime(clip.duration * seg(g, .12, .62)),
+      // 直接設定動作時間：mixer.setTime 在動畫播完一次後會停在第 0 格，往回捲就看不到裝彈
+      animate: g => { act.enabled = true; act.paused = false; act.time = Math.min(clip.duration * seg(g, .12, .62), clip.duration - 1e-4); mixer.update(0); },
+      closeupPos: () => center(nodes.monoblock),
       partPos: n => center(nodes[n]),
       muzzle: () => { const b = new THREE.Box3().setFromObject(nodes.choke_upper); return new THREE.Vector3(b.max.x + .01, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2); }
     });
