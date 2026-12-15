@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>原住民自製獵槍改革之路，更安全的狩獵傳統如何成為可能？</title>
-<meta name="claude:search" content="原住民自製獵槍新制的互動新聞專題網站。開場是手繪山徑逐層上色，接著是夜間獵徑動畫，讀者可在 10 秒內射擊林間發光的眼睛。內文為白底黑字長文，穿插滿版照片與隨捲動升起的文字圖卡、時間軸與註解，並有跟著捲動播放的射擊影片和可旋轉靠近的甲式獵槍 3D 模型。">
+<meta name="claude:search" content="原住民自製獵槍新制的互動新聞專題網站。開場是手繪山徑逐層上色，接著是捲動推進的夜間獵徑：頭燈照亮山徑，讀者射擊林間先後出現的兩對眼睛，打中後介紹果子狸、飛鼠與舊式、甲式自製獵槍。內文為白底黑字長文，穿插滿版照片與隨捲動升起的文字圖卡、時間軸與註解，並有跟著捲動播放的射擊影片和可旋轉靠近的甲式獵槍 3D 模型。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -47,31 +47,37 @@ body{margin:0;color:var(--ink);background:#fff;font-family:var(--body);font-size
 @keyframes cue{0%,100%{opacity:.15;transform:translateY(-3px)}50%{opacity:1;transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){.cue path{animation:none;opacity:.85}}
 
-/* ---------- 夜間山徑動畫（分鏡 1–2） ---------- */
-#night{height:220vh;position:relative;background:#1d1f1c}
+/* ---------- 夜間山徑（分鏡 1–2）：捲動推進、頭燈、一次一對眼睛 ---------- */
+#night{height:1100vh;position:relative;background:#0b0c0a}
 #night .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #night canvas{display:block;width:100%;height:100%}
 #night canvas.aim{cursor:none}
-#night .msg{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:min(560px,88%);text-align:center;
-  color:#f6f3ec;font-size:clamp(16px,2.2vw,21px);line-height:1.7;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);
+#night .msg{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);width:min(560px,88%);text-align:center;
+  color:#f6f3ec;font-size:clamp(15px,2vw,19px);line-height:1.7;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8);
   opacity:0;transition:opacity .5s;pointer-events:none}
 #night .msg.on{opacity:1}
-#night .msg small{display:block;font-size:14px;opacity:.75}
-#night .msg .n{font-family:var(--mono);font-size:1.25em}
-#night .reveal{position:absolute;left:0;right:0;top:9%;bottom:28%;display:flex;justify-content:center;align-items:center;gap:4vw;pointer-events:none}
-#night .rv{margin:0;height:100%;max-width:42vw;display:flex;flex-direction:column;align-items:center;opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
-#night .rv img{height:calc(100% - 3.4em);width:auto;max-width:100%;object-fit:cover;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#night .rv figcaption small{display:block;font-size:12px;font-weight:400;opacity:.75;margin-top:2px}
-#night .rv figcaption{color:#f6f3ec;font-size:clamp(16px,2vw,20px);font-weight:700;margin-top:.5em;text-shadow:0 1px 10px rgba(0,0,0,.9)}
-#night .rv.l{transform:translateX(-60vw)} #night .rv.r{transform:translateX(60vw)}
-#night .reveal.on .rv{transform:none;opacity:1}
-#night .reveal.on .rv.r{transition-delay:.25s}
-@media (prefers-reduced-motion:reduce){#night .rv{transition:opacity .3s}}
-#night .ctrl{position:absolute;right:18px;bottom:16px;display:flex;gap:6px}
-#night .ctrl button{background:none;border:0;padding:10px;cursor:pointer;opacity:.6;transition:opacity .2s;line-height:0}
-#night .ctrl button:hover,#night .ctrl button:focus-visible{opacity:1}
-#night .ctrl button:focus-visible{outline:1.5px solid #f6f3ec;outline-offset:2px;border-radius:50%}
-#night .ctrl svg{width:22px;height:22px;fill:#f6f3ec;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+#night .ncap{position:absolute;left:clamp(16px,3vw,40px);bottom:16px;margin:0;color:rgba(255,255,255,.75);font-size:13px;
+  text-shadow:0 1px 6px rgba(0,0,0,.8);opacity:0;transition:opacity .5s;pointer-events:none}
+#night .ncap.on{opacity:1}
+#night .todo{color:#000}
+#night .fb-card{z-index:2}
+/* 圖解：暗化場景，照片＋標籤 */
+#night .nfig{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,6,5,.82);opacity:var(--nf-o,0);pointer-events:none}
+#night .nfig-row{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,3vw,40px);width:min(1180px,90vw);
+  transform:translateY(calc((1 - var(--nf-o,0)) * 24px))}
+#night .nfig figure{margin:0;display:flex;flex-direction:column}
+#night .nfig img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+#night .nfig .main{flex:2.2}
+#night .nfig .side{flex:1}
+#night .nfig figcaption{color:#f6f3ec;margin-top:10px;font-size:clamp(16px,1.8vw,20px);line-height:1.5}
+#night .nfig figcaption b{display:block;font-weight:700}
+#night .nfig figcaption small{display:block;font-size:12.5px;opacity:.75;margin-top:2px}
+@media (max-width:700px){
+  #night .nfig-row{flex-direction:column;align-items:stretch;gap:14px}
+  #night .nfig img{max-height:30vh}
+  #night .nfig .side img{max-height:22vh;width:auto}
+}
 
 /* ---------- 內文 ---------- */
 main{max-width:680px;margin:0 auto;padding:0 24px 120px}
@@ -193,22 +199,39 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
   </div>
 </section>
 
-<!-- ===================== 夜間山徑動畫（分鏡 1–2）：設定檔 forest-animation-config.json ===================== -->
-<section id="night" aria-label="夜間山徑：黑暗中亮起五對眼睛">
+<!-- ===================== 夜間山徑（分鏡 1–2）：規格見 notes/spec-night-hunt.md；時間軸寫在下方 script 的 PREY／CARDS／FIGS ===================== -->
+<section id="night" aria-label="夜間山徑：頭燈照亮獵徑，林間先後亮起兩對眼睛">
   <div class="stage">
-    <canvas id="nightCv" role="img" aria-label="第一人稱走在夜間山徑，林間陸續亮起五對反光的眼睛"></canvas>
-    <div class="reveal" id="nReveal" aria-hidden="true">
-      <figure class="rv l"><img src="img/photo/reveal-flying-squirrel.jpg" alt="飛鼠"><figcaption>飛鼠<small>圖／顏貝恩攝</small></figcaption></figure>
-      <figure class="rv r"><img src="img/photo/reveal-civet.jpg" alt="果子狸"><figcaption>果子狸<small>圖／黃暐喬攝</small></figcaption></figure>
+    <canvas id="nightCv" role="img" aria-label="第一人稱走在夜間山徑，頭燈照亮前方，林間亮起一對反光的眼睛"></canvas>
+
+    <div class="fb-card right" id="nCardA"><p>果子狸，又稱白鼻心，是靈貓科的夜行性哺乳動物。牠最醒目的特徵，是從額頭一路延伸到鼻尖的白色條紋。白鼻心擅長爬樹，常見於臺灣中低海拔的森林及林緣。</p></div>
+
+    <div class="nfig" id="nFig1" aria-hidden="true">
+      <div class="nfig-row">
+        <figure class="main"><img src="img/photo/old-guns.jpg" alt="木桌槍架上的兩把舊式自製獵槍" loading="lazy">
+          <figcaption><b>舊式自製獵槍</b><small>圖／<span class="todo">攝影者待確認</span></small></figcaption></figure>
+        <figure class="side"><img src="img/photo/ammo-nail-ball.jpg" alt="桌上立著三顆喜得釘，前方是兩顆鋼珠" loading="lazy">
+          <figcaption><b>喜得釘與鋼珠</b><small>圖／<span class="todo">攝影者待確認</span></small></figcaption></figure>
+      </div>
+      <!-- 文字區塊（暐喬撰寫）：你剛剛用的是舊式自製獵槍，新制上路後不能再申請，現在新申請的是乙式 -->
     </div>
+
+    <div class="fb-card left" id="nCardB"><p>大赤鼯鼠是臺灣常見的飛鼠之一，多在中低海拔的森林活動。牠全身呈紅褐色，腹部略淺，尾巴偏黑。白天多在樹洞休息，入夜後才出來覓食。雖然叫「飛鼠」，牠其實不會飛，而是張開前後肢之間的皮膜，從一棵樹滑翔到另一棵樹。</p></div>
+
+    <div class="nfig" id="nFig2" aria-hidden="true">
+      <div class="nfig-row">
+        <figure class="main"><img src="img/photo/jia-gun.jpg" alt="雙手握持上下雙管的甲式自製獵槍" loading="lazy">
+          <figcaption><b>甲式自製獵槍</b><small>圖／<span class="todo">攝影者待確認</span></small></figcaption></figure>
+        <figure class="side"><img src="img/photo/ammo-shell.jpg" alt="手指捏著一顆半透明霰彈，可看到裡面的鋼珠" loading="lazy">
+          <figcaption><b>霰彈</b><small>圖／<span class="todo">攝影者待確認</span></small></figcaption></figure>
+      </div>
+      <!-- 文字區塊 C（暐喬：先留著）：甲式自製獵槍、霰彈打中的結果 -->
+    </div>
+
+    <p class="ncap" id="nCap">示意圖／AI 生成</p>
     <p class="msg" id="nMsg" aria-live="polite"></p>
-    <div class="ctrl">
-      <button id="nPlay" aria-label="暫停"><svg viewBox="0 0 24 24"><path id="nPlayIcon" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-      <button id="nReplay" aria-label="重播"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
-    </div>
   </div>
 </section>
-
 <main>
   <!-- 開頭：偉安、新制、數量（分鏡 5–6） -->
   <section class="ch" id="ch1">
@@ -366,77 +389,138 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
   update();
 }
 
-/* ========== 夜間山徑動畫＋射擊 ========== */
+/* ========== 夜間山徑：捲動推進、頭燈、兩對眼睛（規格 notes/spec-night-hunt.md） ========== */
 {
-  const FALLBACK = {"canvas": {"width": 1920, "height": 1080}, "durationSeconds": 10, "fps": 30, "background": "img/s01-night-bg.jpg", "finalFrame": "img/s01-night-final.jpg", "camera": {"anchor": [940, 420], "scaleStart": 1.055, "scalePerSecond": 0.023, "swayPx": 12, "bobPx": 3.4, "walkHz": 0.76, "rollRadians": 0.0045, "rollPhase": -0.3}, "eyeStyle": {"outerColor": "#e3e097", "coreColor": "#fffff2", "glowBlurPx": 9, "fadeInSeconds": 0.35, "secondEyeRadiusMultiplier": 0.82}, "eyes": [{"x": 520, "y": 440, "gap": 30, "radius": 4.2, "rotationRadians": 0.18, "appearSeconds": 0.15, "blinkSeconds": 3}, {"x": 1120, "y": 310, "gap": 25, "radius": 3.5, "rotationRadians": -0.12, "appearSeconds": 0.35, "blinkSeconds": 3.91}, {"x": 1430, "y": 610, "gap": 35, "radius": 5, "rotationRadians": 0.13, "appearSeconds": 0.55, "blinkSeconds": 4.82}, {"x": 750, "y": 180, "gap": 22, "radius": 3, "rotationRadians": -0.2, "appearSeconds": 0.75, "blinkSeconds": 5.73}, {"x": 1550, "y": 245, "gap": 29, "radius": 3.8, "rotationRadians": 0.28, "appearSeconds": 0.95, "blinkSeconds": 6.64}]};
-  const SHOOT_SECONDS = 10;                       // 射擊時間
-  const cv = document.getElementById('nightCv'), ctx = cv.getContext('2d');
-  const btnPlay = document.getElementById('nPlay'), icon = document.getElementById('nPlayIcon'), btnReplay = document.getElementById('nReplay');
-  const msg = document.getElementById('nMsg'), reveal = document.getElementById('nReveal');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', PLAY = 'M8 5v14l11-7z';
-  let C, bg, finalImg, t = 0, playing = false, started = false, last = 0, W = 0, H = 0;
-  let M = new DOMMatrix(), aim = null, flash = 0;
-  let phase = 'wait', shootStart = 0, hits = new Map();   // phase：wait → shoot → done；hits：眼睛編號 → 射中時間
+  // 背景圖座標系 1920×1080。p＝本段捲動進度 0–1。調整節奏只要改下面四組數字。
+  const BG_W = 1920, BG_H = 1080;
+  const CAM = {anchor:[940,420], scaleStart:1.055, scalePerSecond:0.023, swayPx:12, bobPx:3.4, walkHz:0.76, rollRadians:0.0045, rollPhase:-0.3};
+  const WALK = [[0, .10, 0, 3], [.50, .58, 3, 5]];          // [p 起, p 迄, 步行秒數起, 迄]；其餘時間站定
+  const PREY = [
+    { eyes:{x:1110, y:690, gap:24, r:4.0, rot:.08},  show:.10, auto:.20, until:.52,
+      img:'img/ai/dead-civet.png', at:{x:950, y:790, w:360} },             // 果子狸：路右側草叢（x 落在 760–1120，手機直式也看得到）
+    { eyes:{x:1090, y:395, gap:20, r:3.4, rot:-.15}, show:.58, auto:.66, until:1.01,
+      img:'img/ai/dead-flying-squirrel.png', at:{x:920, y:830, w:400} }    // 飛鼠：右側樹枝，打中後落在路上
+  ];
+  const CARDS = [['nCardA', .20, .34], ['nCardB', .66, .80]];   // 文字圖卡由下往上捲過
+  const FIGS  = [['nFig1', .34, .50], ['nFig2', .80, .97]];     // 圖解淡入淡出
+  const AUTO_MS = 5000;                                          // 眼睛出現後幾毫秒沒打中就自動打中
 
-  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
-  const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
-  const END = () => (C.durationSeconds * C.fps - 1) / C.fps;
-  const eyesReady = () => t >= C.eyes[C.eyes.length-1].appearSeconds + C.eyeStyle.fadeInSeconds;
+  const sec = document.getElementById('night'), cv = document.getElementById('nightCv'), ctx = cv.getContext('2d');
+  const msg = document.getElementById('nMsg'), cap = document.getElementById('nCap');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const cl = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+
+  let bg = null, W = 0, H = 0, p = 0, M = new DOMMatrix(), visible = false;
+  let aim = null, light = null, flash = 0;
+  const st = PREY.map(() => ({liveAt:0, hitAt:0}));   // liveAt：眼睛出現時間；hitAt：打中時間
+  PREY.forEach((q, i) => load(q.img).then(im => st[i].img = im));
 
   function resize(){
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-    draw();
   }
-  function fit(){
-    const bw = C.canvas.width, bh = C.canvas.height, s = Math.max(W/bw, H/bh);
-    let ox = W/2 - C.camera.anchor[0]*s; ox = Math.min(0, Math.max(W - bw*s, ox));
-    return {s, ox, oy: (H - bh*s) / 2};
+  function walkTime(){
+    let t = 0;
+    for (const [a, b, t0, t1] of WALK){ if (p >= a) t = t0 + (t1 - t0) * cl((p - a) / (b - a)); }
+    return t;
   }
-  function camera(time){
-    const k = C.camera, ph = time * k.walkHz * Math.PI * 2;
-    return { sx: k.swayPx * Math.sin(ph), by: -k.bobPx * Math.cos(ph*2),
-             rot: -k.rollRadians * Math.sin(ph + k.rollPhase), sc: k.scaleStart + k.scalePerSecond * time };
+  function camera(t){
+    const k = CAM, ph = t * k.walkHz * Math.PI * 2, m = reduce.matches ? 0 : 1;
+    return { sx: m * k.swayPx * Math.sin(ph), by: -m * k.bobPx * Math.cos(ph*2),
+             rot: -m * k.rollRadians * Math.sin(ph + k.rollPhase), sc: k.scaleStart + k.scalePerSecond * t };
   }
-  function eye(x, y, r, open, alpha){
-    const st = C.eyeStyle;
-    ctx.save(); ctx.translate(x, y); ctx.scale(1, Math.max(open, .06)); ctx.globalAlpha = alpha;
-    ctx.shadowColor = st.outerColor; ctx.shadowBlur = st.glowBlurPx;
-    ctx.fillStyle = st.outerColor; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
-    ctx.shadowBlur = 0; ctx.fillStyle = st.coreColor; ctx.beginPath(); ctx.arc(0,0,r*.55,0,Math.PI*2); ctx.fill();
+  const toScreen = (x, y) => M.transformPoint(new DOMPoint(x, y));
+  const live = i => st[i].liveAt && !st[i].hitAt;
+
+  function eye(x, y, r, a){
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a;
+    ctx.shadowColor = '#e3e097'; ctx.shadowBlur = 9;
+    ctx.fillStyle = '#e3e097'; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#fffff2'; ctx.beginPath(); ctx.arc(0,0,r*.55,0,Math.PI*2); ctx.fill();
     ctx.restore();
   }
 
-  function draw(){
-    if (!C || !W) return;
-    const f = fit(), dpr = cv.width / W, now = performance.now();
+  function update(now){
+    // 眼睛出現／自動打中
+    PREY.forEach((q, i) => {
+      const s = st[i];
+      if (!s.liveAt && p >= q.show) s.liveAt = now;
+      if (live(i) && (p >= q.auto || now - s.liveAt > AUTO_MS)) hit(i, now);
+    });
+    // 圖卡與圖解
+    CARDS.forEach(([id, a, b]) => {
+      const q = cl((p - a) / (b - a)), el = document.getElementById(id);
+      el.style.setProperty('--fb-y', `${85 - q * 180}vh`);
+      el.style.setProperty('--fb-o', String(Math.min(1, q / .08, (1 - q) / .08)));
+    });
+    FIGS.forEach(([id, a, b]) => {
+      const el = document.getElementById(id), q = (p - a) / (b - a);
+      el.style.setProperty('--nf-o', String(cl(Math.min(q / .15, (1 - q) / .15))));
+      el.setAttribute('aria-hidden', q > 0 && q < 1 ? 'false' : 'true');
+    });
+    const anyLive = PREY.some((_, i) => live(i));
+    msg.textContent = anyLive ? '移動頭燈，點擊發光的眼睛射擊' : '';
+    msg.classList.toggle('on', anyLive);
+    cv.classList.toggle('aim', anyLive && !!aim);
+    cap.classList.toggle('on', PREY.some((q, i) => st[i].hitAt && p < q.until));
+  }
+
+  function hit(i, now){
+    st[i].hitAt = now; flash = .85;
+  }
+  function shoot(x, y){
+    const i = PREY.findIndex((_, k) => live(k)); if (i < 0) return;
+    flash = .85;
+    const e = PREY[i].eyes, s = toScreen(e.x, e.y);
+    if (Math.hypot(s.x - x, s.y - y) < Math.max(40, 46 * M.a)) hit(i, performance.now());
+  }
+
+  function draw(now){
+    if (!bg || !W) return;
+    const dpr = cv.width / W, s = Math.max(W/BG_W, H/BG_H);
+    let ox = W/2 - CAM.anchor[0]*s; ox = Math.min(0, Math.max(W - BG_W*s, ox));
+    const oy = (H - BG_H*s) / 2, c = camera(walkTime()), [ax, ay] = CAM.anchor;
+    M = new DOMMatrix().translate(ox, oy).scale(s).translate(ax + c.sx, ay + c.by).rotate(c.rot*180/Math.PI).scale(c.sc).translate(-ax, -ay);
+
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
-    ctx.setTransform(dpr*f.s,0,0,dpr*f.s,dpr*f.ox,dpr*f.oy);
-    const c = camera(reduce.matches ? END() : t), [ax, ay] = C.camera.anchor;
-    M = new DOMMatrix().translate(f.ox, f.oy).scale(f.s).translate(ax + c.sx, ay + c.by).rotate(c.rot*180/Math.PI).scale(c.sc).translate(-ax, -ay);
-    if (reduce.matches){
-      ctx.drawImage(finalImg, 0, 0);
-      hits.forEach((_, i) => { const e = C.eyes[i]; ctx.drawImage(bg, e.x-40, e.y-30, 80, 60, e.x-40, e.y-30, 80, 60); });
-    } else {
-      ctx.translate(ax + c.sx, ay + c.by); ctx.rotate(c.rot); ctx.scale(c.sc, c.sc); ctx.translate(-ax, -ay);
-      ctx.drawImage(bg, 0, 0);
-      const st = C.eyeStyle;
-      C.eyes.forEach((e, i) => {
-        let a = clamp((t - e.appearSeconds) / st.fadeInSeconds);
-        if (hits.has(i)) a *= clamp(1 - (now - hits.get(i)) / 350);   // 射中的眼睛熄滅
-        if (a <= 0) return;
-        const open = clamp((Math.abs(t - e.blinkSeconds) - .03) / .13);
-        const dx = Math.cos(e.rotationRadians) * e.gap / 2, dy = Math.sin(e.rotationRadians) * e.gap / 2;
-        eye(e.x - dx, e.y - dy, e.radius, open, a);
-        eye(e.x + dx, e.y + dy, e.radius * st.secondEyeRadiusMultiplier, open, a);
-      });
-    }
-    // 螢幕座標：槍口閃光與準星
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.transform(M.a, M.b, M.c, M.d, M.e, M.f);
+    ctx.drawImage(bg, 0, 0);
+    // 打中的動物躺在地上
+    let focus = null;
+    PREY.forEach((q, i) => {
+      const t = st[i];
+      if (!t.hitAt || !t.img || p >= q.until) return;
+      const a = cl((now - t.hitAt - 250) / 700) * cl((q.until - p) / .03);
+      const w = q.at.w, h = w * t.img.height / t.img.width;
+      ctx.globalAlpha = a; ctx.drawImage(t.img, q.at.x - w/2, q.at.y - h/2, w, h); ctx.globalAlpha = 1;
+      focus = toScreen(q.at.x, q.at.y);
+    });
+
+    // 頭燈：打中後照向獵物；否則跟著滑鼠／手指，沒有就照前方
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    if (flash > 0){ ctx.fillStyle = `rgba(255,248,225,${flash})`; ctx.fillRect(0,0,W,H); }
-    if (aim && phase === 'shoot'){
+    const target = focus || aim || {x: W*.55, y: H*.6};
+    light = light ? {x: light.x + (target.x - light.x)*.12, y: light.y + (target.y - light.y)*.12} : {...target};
+    const R = Math.max(240, .32 * Math.max(W, H));
+    const g = ctx.createRadialGradient(light.x, light.y, R*.15, light.x, light.y, R);
+    g.addColorStop(0, 'rgba(4,5,4,0)'); g.addColorStop(.6, 'rgba(4,5,4,.4)'); g.addColorStop(1, 'rgba(4,5,4,.86)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // 眼睛一直亮（畫在黑暗之上）；一次只有一對
+    PREY.forEach((q, i) => {
+      const t = st[i]; if (!t.liveAt) return;
+      let a = cl((now - t.liveAt) / 350);
+      if (t.hitAt) a *= cl(1 - (now - t.hitAt) / 300);
+      if (a <= 0) return;
+      const e = q.eyes, dx = Math.cos(e.rot) * e.gap / 2, dy = Math.sin(e.rot) * e.gap / 2;
+      const l = toScreen(e.x - dx, e.y - dy), r = toScreen(e.x + dx, e.y + dy);
+      eye(l.x, l.y, e.r * M.a, a); eye(r.x, r.y, e.r * M.a * .82, a);
+    });
+
+    // 槍口閃光與準心
+    if (flash > 0){ ctx.fillStyle = `rgba(255,248,225,${flash})`; ctx.fillRect(0,0,W,H); flash = Math.max(0, flash - .07); }
+    if (aim && PREY.some((_, i) => live(i))){
       const {x, y} = aim;
       ctx.strokeStyle = 'rgba(246,243,236,.9)'; ctx.lineWidth = 1.2; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 4;
       ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2);
@@ -445,93 +529,34 @@ figcaption{font-size:14px;color:var(--ink-3);line-height:1.7;margin-top:10px;let
     }
   }
 
-  // ---- 射擊階段：眼睛全部出現後開始倒數
-  function startShooting(){
-    if (phase !== 'wait') return;
-    phase = 'shoot'; shootStart = performance.now();
-    cv.classList.toggle('aim', !!aim);
-    requestAnimationFrame(shootLoop);
+  function readScroll(){
+    const r = sec.getBoundingClientRect();
+    p = cl(-r.top / Math.max(1, sec.offsetHeight - innerHeight));
   }
-  function shootLoop(){
-    if (phase !== 'shoot') return;
-    const left = SHOOT_SECONDS - (performance.now() - shootStart) / 1000;
-    msg.innerHTML = `${SHOOT_SECONDS} 秒內，射擊發光的眼睛<small><span class="n">${Math.max(0, Math.ceil(left))}</span></small>`;
-    msg.classList.add('on');
-    flash = Math.max(0, flash - .07);
-    if (!playing) draw();
-    if (left <= 0 || hits.size === C.eyes.length) finish(); else requestAnimationFrame(shootLoop);
+  function loop(now){
+    if (!visible) return;
+    readScroll(); update(now); draw(now);
+    requestAnimationFrame(loop);
   }
-  function finish(){
-    phase = 'done'; cv.classList.remove('aim');
-    msg.innerHTML = `你打中了 <span class="n">${hits.size}</span> 隻獵物。`;
-    setTimeout(() => { if (phase !== 'done') return; reveal.classList.add('on'); reveal.setAttribute('aria-hidden', 'false'); }, 900);
-    let k = 0; const tail = () => { flash = Math.max(0, flash - .07); if (!playing) draw(); if (k++ < 30) requestAnimationFrame(tail); }; tail();
-  }
-  function shoot(px, py){
-    if (phase !== 'shoot') return;
-    flash = .8;
-    let best = -1, bd = 1e9;
-    C.eyes.forEach((e, i) => {
-      if (hits.has(i)) return;
-      const q = M.transformPoint(new DOMPoint(e.x, e.y)), d = Math.hypot(q.x - px, q.y - py);
-      if (d < bd){ bd = d; best = i; }
-    });
-    if (best >= 0 && bd < Math.max(36, 40 * M.a)) hits.set(best, performance.now());
-  }
-  function reset(){
-    phase = 'wait'; hits = new Map(); flash = 0;
-    msg.classList.remove('on'); msg.innerHTML = '';
-    reveal.classList.remove('on'); reveal.setAttribute('aria-hidden', 'true');
-  }
-
-  // ---- 播放控制
-  function setPlaying(v){
-    playing = v;
-    icon.setAttribute('d', v ? PAUSE : PLAY);
-    btnPlay.setAttribute('aria-label', v ? '暫停' : '播放');
-    if (v){ last = performance.now(); requestAnimationFrame(tick); }
-  }
-  function tick(now){
-    if (!playing) return;
-    t = Math.min(END(), t + (now - last) / 1000); last = now;
-    if (eyesReady()) startShooting();
-    draw();
-    if (t >= END()) setPlaying(false); else requestAnimationFrame(tick);
-  }
-  btnPlay.addEventListener('click', () => {
-    if (reduce.matches) return;
-    if (t >= END()){ t = 0; reset(); }
-    setPlaying(!playing);
-  });
-  btnReplay.addEventListener('click', () => {
-    reset();
-    if (reduce.matches){ startShooting(); draw(); return; }
-    t = 0; setPlaying(true);
-  });
 
   const pos = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
-  cv.addEventListener('pointermove', e => { aim = pos(e); cv.classList.toggle('aim', phase === 'shoot'); if (!playing) draw(); });
-  cv.addEventListener('pointerleave', () => { aim = null; if (!playing) draw(); });
-  cv.addEventListener('click', e => { const q = pos(e); aim = q; shoot(q.x, q.y); });
+  cv.addEventListener('pointermove', e => { aim = pos(e); });
+  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') aim = null; });
+  cv.addEventListener('click', e => { aim = pos(e); shoot(aim.x, aim.y); });
   cv.tabIndex = 0;
-  cv.addEventListener('keydown', e => {   // 鍵盤：Enter 射向下一對還沒射中的眼睛
+  cv.addEventListener('keydown', e => {   // 鍵盤：Enter／空白鍵射向目前的眼睛
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault();
-    const i = C.eyes.findIndex((_, k) => !hits.has(k)); if (i < 0) return;
-    const q = M.transformPoint(new DOMPoint(C.eyes[i].x, C.eyes[i].y)); shoot(q.x, q.y);
+    const i = PREY.findIndex((_, k) => live(k)); if (i < 0) return;
+    e.preventDefault(); hit(i, performance.now());
   });
 
   (async () => {
-    try { C = await (await fetch('forest-animation-config.json')).json(); } catch { C = FALLBACK; }
-    [bg, finalImg] = await Promise.all([load(C.background), load(C.finalFrame)]);
-    icon.setAttribute('d', PLAY); btnPlay.setAttribute('aria-label', '播放');
-    if (reduce.matches) t = END();
-    new ResizeObserver(resize).observe(cv);
+    bg = await load('img/s01-night-bg.jpg');
+    resize(); new ResizeObserver(resize).observe(cv);
     new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting || started) return;
-      started = true;
-      if (reduce.matches){ startShooting(); draw(); } else { t = 0; setPlaying(true); }
-    }), {threshold: .6}).observe(cv);
+      const was = visible; visible = en.isIntersecting;
+      if (visible && !was) requestAnimationFrame(loop);
+    })).observe(sec);
   })();
 }
 
